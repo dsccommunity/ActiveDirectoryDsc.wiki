@@ -1,0 +1,349 @@
+﻿# xADDomain
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **DomainName** | Key | String | FQDN of the new domain ||
+| **DomainAdministratorCredential** | Required | PSCredential | Credentials used to query for domain existence ||
+| **SafemodeAdministratorPassword** | Required | PSCredential | Password for the administrator account when the computer is started in Safe Mode ||
+| **ParentDomainName** | Write | String | Fully qualified name of the parent domain ||
+| **DomainNetbiosName** | Write | String | NetBIOS name for the new domain ||
+| **DnsDelegationCredential** | Write | PSCredential | Credential used for creating DNS delegation ||
+| **DatabasePath** | Write | String | Path to a directory that contains the domain database ||
+| **LogPath** | Write | String | Path to a directory for the log file that will be written ||
+| **SysvolPath** | Write | String | Path to a directory where the Sysvol file will be written ||
+| **ForestMode** | Write | String | The Forest Functional Level for the entire forest |Win2008,  Win2008R2,  Win2012,  Win2012R2,  WinThreshold|
+| **DomainMode** | Write | String | The Domain Functional Level for the entire domain |Win2008,  Win2008R2,  Win2012,  Win2012R2,  WinThreshold|
+
+## Description
+
+The xADDomain resource creates a new domain in a new forest or a child domain in an existing forest. While it is possible to set the forest functional level and the domain functional level during deployment with this resource the common restrictions apply. For more information see [TechNet](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-functional-levels).
+
+## Examples
+
+### Example 1
+
+This example will create a new domain with a new forest and a forest functional level of Server 2016
+
+```powershell
+$ConfigurationData = @{
+    AllNodes = @(
+        @{
+            NodeName   = 'localhost'
+            FFL        = 'WinThreshold'
+            DomainName = 'contoso.com'
+        }
+    )
+}
+
+configuration NewForest
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [System.Management.Automation.PSCredential]
+        $DomainAdministratorCredential
+    )
+
+    Import-DscResource -ModuleName PSDscResources
+    Import-DscResource -ModuleName xActiveDirectory
+    node $AllNodes.NodeName
+    {
+        WindowsFeature ADDS
+        {
+            Name   = 'AD-Domain-Services'
+            Ensure = 'Present'
+        }
+
+        WindowsFeature RSAT
+        {
+            Name   = 'RSAT-AD-PowerShell'
+            Ensure = 'Present'
+        }
+
+        xADDomain $Node.DomainName
+        {
+            DomainName                    = $Node.DomainName
+            DomainAdministratorCredential = $DomainAdministratorCredential
+            SafemodeAdministratorPassword = $DomainAdministratorCredential
+            ForestMode                    = $Node.FFL
+        }
+    }
+}
+```
+
+### Example 2
+
+This example will create a new child domain in an existing forest with a Domain Functional Level of Windows Server 2012R2
+
+```powershell
+$ConfigurationData = @{
+    AllNodes = @(
+        @{
+            NodeName     = 'localhost'
+            DFL          = 'Win2012R2'
+            DomainName   = 'child'
+            ParentDomain = 'contoso.com'
+        }
+    )
+}
+
+configuration NewChildDomain
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [System.Management.Automation.PSCredential]
+        $DomainAdministratorCredential
+    )
+
+    Import-DscResource -ModuleName PSDscResources
+    Import-DscResource -ModuleName xActiveDirectory
+    node $AllNodes.NodeName
+    {
+        WindowsFeature ADDS
+        {
+            Name   = 'AD-Domain-Services'
+            Ensure = 'Present'
+        }
+
+        WindowsFeature RSAT
+        {
+            Name   = 'RSAT-AD-PowerShell'
+            Ensure = 'Present'
+        }
+
+        xADDomain $Node.DomainName
+        {
+            DomainName                    = $Node.DomainName
+            DomainAdministratorCredential = $DomainAdministratorCredential
+            SafemodeAdministratorPassword = $DomainAdministratorCredential
+            DomainMode                    = $Node.DFL
+            ParentDomainName              = $node.ParentDomain
+        }
+    }
+}
+```
+
+### Example 3
+
+In this example, we create a domain, and then create a child domain on another node.
+
+```powershell
+Configuration NewForestwithParentAndChildDomain
+{
+    param
+    (
+        [Parameter(Mandatory)]
+        [pscredential]$safemodeAdministratorCred,
+
+        [Parameter(Mandatory)]
+        [pscredential]$domainCred,
+
+        [Parameter(Mandatory)]
+        [pscredential]$DNSDelegationCred,
+
+        [Parameter(Mandatory)]
+        [pscredential]$NewADUserCred
+    )
+
+    Import-DscResource -ModuleName xActiveDirectory
+
+    Node $AllNodes.Where{ $_.Role -eq "Parent DC" }.Nodename
+    {
+        WindowsFeature ADDSInstall
+        {
+            Ensure = "Present"
+            Name   = "AD-Domain-Services"
+        }
+
+        xADDomain FirstDS
+        {
+            DomainName                    = $Node.DomainName
+            DomainAdministratorCredential = $domainCred
+            SafemodeAdministratorPassword = $safemodeAdministratorCred
+            DnsDelegationCredential       = $DNSDelegationCred
+            DependsOn                     = "[WindowsFeature]ADDSInstall"
+        }
+
+        xWaitForADDomain DscForestWait
+        {
+            DomainName           = $Node.DomainName
+            DomainUserCredential = $domainCred
+            RetryCount           = $Node.RetryCount
+            RetryIntervalSec     = $Node.RetryIntervalSec
+            DependsOn            = "[xADDomain]FirstDS"
+        }
+
+        xADUser FirstUser
+        {
+            DomainName                    = $Node.DomainName
+            DomainAdministratorCredential = $domaincred
+            UserName                      = "dummy"
+            Password                      = $NewADUserCred
+            Ensure                        = "Present"
+            DependsOn                     = "[xWaitForADDomain]DscForestWait"
+        }
+
+    }
+
+    Node $AllNodes.Where{ $_.Role -eq "Child DC" }.Nodename
+    {
+        WindowsFeature ADDSInstall
+        {
+            Ensure = "Present"
+            Name   = "AD-Domain-Services"
+        }
+
+        xWaitForADDomain DscForestWait
+        {
+            DomainName           = $Node.ParentDomainName
+            DomainUserCredential = $domainCred
+            RetryCount           = $Node.RetryCount
+            RetryIntervalSec     = $Node.RetryIntervalSec
+            DependsOn            = "[WindowsFeature]ADDSInstall"
+        }
+
+        xADDomain ChildDS
+        {
+            DomainName                    = $Node.DomainName
+            ParentDomainName              = $Node.ParentDomainName
+            DomainAdministratorCredential = $domainCred
+            SafemodeAdministratorPassword = $safemodeAdministratorCred
+            DependsOn                     = "[xWaitForADDomain]DscForestWait"
+        }
+    }
+}
+
+$ConfigurationData = @{
+
+    AllNodes = @(
+        @{
+            Nodename         = "dsc-testNode1"
+            Role             = "Parent DC"
+            DomainName       = "dsc-test.contoso.com"
+            CertificateFile  = "C:\publicKeys\targetNode.cer"
+            Thumbprint       = "AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8"
+            RetryCount       = 50
+            RetryIntervalSec = 30
+        },
+
+        @{
+            Nodename         = "dsc-testNode2"
+            Role             = "Child DC"
+            DomainName       = "dsc-child"
+            ParentDomainName = "dsc-test.contoso.com"
+            CertificateFile  = "C:\publicKeys\targetNode.cer"
+            Thumbprint       = "AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8"
+            RetryCount       = 50
+            RetryIntervalSec = 30
+        }
+    )
+}
+```
+
+### Example 4
+
+In the following example configuration, a highly available domain is created by adding a second domain controller to the newly created domain.
+This example uses the xWaitForDomain resource to ensure that the domain is present before the second domain controller is added.
+
+```powershell
+Configuration NewDomainWithTwoDCs
+{
+    param
+    (
+        [Parameter(Mandatory)]
+        [pscredential]$safemodeAdministratorCred,
+        [Parameter(Mandatory)]
+        [pscredential]$domainCred,
+        [Parameter(Mandatory)]
+        [pscredential]$DNSDelegationCred,
+        [Parameter(Mandatory)]
+        [pscredential]$NewADUserCred
+    )
+    Import-DscResource -ModuleName xActiveDirectory
+    Node $AllNodes.Where{ $_.Role -eq "Primary DC" }.Nodename
+    {
+        WindowsFeature ADDSInstall
+        {
+            Ensure = "Present"
+            Name   = "AD-Domain-Services"
+        }
+        xADDomain FirstDS
+        {
+            DomainName                    = $Node.DomainName
+            DomainAdministratorCredential = $domainCred
+            SafemodeAdministratorPassword = $safemodeAdministratorCred
+            DnsDelegationCredential       = $DNSDelegationCred
+            DependsOn                     = "[WindowsFeature]ADDSInstall"
+        }
+        xWaitForADDomain DscForestWait
+        {
+            DomainName           = $Node.DomainName
+            DomainUserCredential = $domainCred
+            RetryCount           = $Node.RetryCount
+            RetryIntervalSec     = $Node.RetryIntervalSec
+            DependsOn            = "[xADDomain]FirstDS"
+        }
+        xADUser FirstUser
+        {
+            DomainName                    = $Node.DomainName
+            DomainAdministratorCredential = $domainCred
+            UserName                      = "dummy"
+            Password                      = $NewADUserCred
+            Ensure                        = "Present"
+            DependsOn                     = "[xWaitForADDomain]DscForestWait"
+        }
+    }
+    Node $AllNodes.Where{ $_.Role -eq "Replica DC" }.Nodename
+    {
+        WindowsFeature ADDSInstall
+        {
+            Ensure = "Present"
+            Name   = "AD-Domain-Services"
+        }
+        xWaitForADDomain DscForestWait
+        {
+            DomainName           = $Node.DomainName
+            DomainUserCredential = $domainCred
+            RetryCount           = $Node.RetryCount
+            RetryIntervalSec     = $Node.RetryIntervalSec
+            DependsOn            = "[WindowsFeature]ADDSInstall"
+        }
+        xADDomainController SecondDC
+        {
+            DomainName                    = $Node.DomainName
+            DomainAdministratorCredential = $domainCred
+            SafemodeAdministratorPassword = $safemodeAdministratorCred
+            DependsOn                     = "[xWaitForADDomain]DscForestWait"
+        }
+    }
+}
+# Configuration Data for AD
+$ConfigurationData = @{
+    AllNodes = @(
+        @{
+            Nodename         = "dsc-testNode1"
+            Role             = "Primary DC"
+            DomainName       = "dsc-test.contoso.com"
+            CertificateFile  = "C:\publicKeys\targetNode.cer"
+            Thumbprint       = "AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8"
+            RetryCount       = 20
+            RetryIntervalSec = 30
+        },
+        @{
+            Nodename         = "dsc-testNode2"
+            Role             = "Replica DC"
+            DomainName       = "dsc-test.contoso.com"
+            CertificateFile  = "C:\publicKeys\targetNode.cer"
+            Thumbprint       = "AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8"
+            RetryCount       = 20
+            RetryIntervalSec = 30
+        }
+    )
+}
+```
+

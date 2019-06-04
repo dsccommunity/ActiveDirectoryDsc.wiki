@@ -1,0 +1,59 @@
+﻿# xADRecycleBin
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **ForestFQDN** | Key | String |  ||
+| **EnterpriseAdministratorCredential** | Required | PSCredential |  ||
+| **RecycleBinEnabled** | Read | String |  ||
+| **ForestMode** | Read | String |  ||
+
+## Description
+
+The xADRecycleBin DSC resource will enable the Active Directory Recycle Bin feature for the target forest.
+This resource first verifies that the forest mode is Windows Server 2008 R2 or greater.  If the forest mode
+is insufficient, then the resource will exit with an error message.  The change is executed against the
+Domain Naming Master FSMO of the forest.
+(Note: This resource is compatible with a Windows 2008 R2 or above target node.)
+
+## Examples
+
+### Example 1
+
+This example will enable the Active Directory Recycle Bin for a specified Domain
+
+```powershell
+Configuration EnableADRecycleBin
+{
+    Param(
+        [parameter(Mandatory = $true)]
+        [System.String]
+        $ForestFQDN,
+
+        [parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $EACredential
+    )
+
+    Import-DscResource -Module xActiveDirectory
+
+    Node $AllNodes.NodeName
+    {
+        xADRecycleBin RecycleBin
+        {
+            EnterpriseAdministratorCredential = $EACredential
+            ForestFQDN                        = $ForestFQDN
+        }
+    }
+}
+
+$ConfigurationData = @{
+    AllNodes = @(
+        @{
+            NodeName = '2012r2-dc'
+        }
+    )
+}
+```
+
