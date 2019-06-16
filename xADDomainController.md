@@ -36,7 +36,7 @@ This configuration will add a domain controller to the domain
 contoso.com.
 
 ```powershell
-Configuration AddDomainControllerToDomainMinimal
+Configuration AddDomainControllerToDomainMinimal_Config
 {
     param
     (
@@ -93,7 +93,7 @@ This configuration will add a domain controller to the domain
 contoso.com, specifying all properties of the resource.
 
 ```powershell
-Configuration AddDomainControllerToDomainAllProperties
+Configuration AddDomainControllerToDomainAllProperties_Config
 {
     param
     (
@@ -155,7 +155,7 @@ This configuration will add a domain controller to the domain
 contoso.com using the information from media.
 
 ```powershell
-Configuration AddDomainControllerToDomainUsingIFM
+Configuration AddDomainControllerToDomainUsingIFM_Config
 {
     param
     (

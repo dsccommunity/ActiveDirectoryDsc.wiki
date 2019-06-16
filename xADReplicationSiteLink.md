@@ -18,10 +18,10 @@
 
 ### Example 1
 
-In this example we will create an AD Replication Site Link.
+This configuration will create an AD Replication Site Link.
 
 ```powershell
-configuration CreateReplicationSiteLink
+Configuration CreateReplicationSiteLink_Config
 {
     Import-DscResource -Module xActiveDirectory
 
@@ -41,10 +41,10 @@ configuration CreateReplicationSiteLink
 
 ### Example 2
 
-In this example we will modify an existing AD Replication Site Link.
+This configuration will modify an existing AD Replication Site Link.
 
 ```powershell
-configuration ModifyExistingReplicationSiteLink
+Configuration ModifyExistingReplicationSiteLink_Config
 {
     Import-DscResource -Module xActiveDirectory
 

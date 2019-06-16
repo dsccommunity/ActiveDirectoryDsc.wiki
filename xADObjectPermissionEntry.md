@@ -24,13 +24,13 @@ one ACL.
 
 ### Example 1
 
-In this example, we will add full control (GenericAll) permissions to
+This configuration will add full control (GenericAll) permissions to
 the virtual computer object (VCO) ROLE01 for a cluster name object (CNO)
 CONTOSO\CLUSTER01$. This is used so that the Windows Failover Cluster
 can control the roles AD objects.
 
 ```powershell
-configuration DelegateFullControl
+Configuration DelegateFullControl_Config
 {
     Import-DscResource -Module xActiveDirectory
 
@@ -53,11 +53,12 @@ configuration DelegateFullControl
 
 ### Example 2
 
-Allow a group permission to create and delete (CreateChild,DeleteChild)
-computer objects in an OU and all sub-OUs that may get created.
+This configuration will add a group permission to create and delete
+(CreateChild,DeleteChild) computer objects in an OU and any sub-OUs that
+may get created.
 
 ```powershell
-configuration CreateDeleteComputerObject
+Configuration CreateDeleteComputerObject_Config
 {
     Import-DscResource -Module xActiveDirectory
 
@@ -80,12 +81,12 @@ configuration CreateDeleteComputerObject
 
 ### Example 3
 
-Allow a group permission to read and write (ReadProperty,WriteProperty)
-all properties of computer objects in an OU and all sub-OUs that may get
-created.
+This configuration will add a group permission to allow read and write
+(ReadProperty, WriteProperty) of all properties of computer objects in
+an OU and any sub-OUs that may get created.
 
 ```powershell
-configuration ReadWriteComputerObjectProperties
+Configuration ReadWriteComputerObjectProperties_Config
 {
     Import-DscResource -Module xActiveDirectory
 

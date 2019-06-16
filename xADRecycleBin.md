@@ -4,10 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ForestFQDN** | Key | String |  ||
-| **EnterpriseAdministratorCredential** | Required | PSCredential |  ||
-| **RecycleBinEnabled** | Read | String |  ||
-| **ForestMode** | Read | String |  ||
+| **ForestFQDN** | Key | String | The FQDN of the forest in which to change the Recycle Bin feature. ||
+| **EnterpriseAdministratorCredential** | Required | PSCredential | The user account credentials to use to perform this task. ||
+| **RecycleBinEnabled** | Read | String | The state of the Recycle Bin feature. ||
+| **ForestMode** | Read | String | The functional level of the forest. ||
 
 ## Description
 
@@ -21,10 +21,11 @@ Domain Naming Master FSMO of the forest.
 
 ### Example 1
 
-This example will enable the Active Directory Recycle Bin for a specified Domain
+This configuration will enable the Active Directory Recycle Bin for a
+specified Domain
 
 ```powershell
-Configuration EnableADRecycleBin
+Configuration EnableADRecycleBin_Config
 {
     Param(
         [parameter(Mandatory = $true)]
@@ -46,14 +47,6 @@ Configuration EnableADRecycleBin
             ForestFQDN                        = $ForestFQDN
         }
     }
-}
-
-$ConfigurationData = @{
-    AllNodes = @(
-        @{
-            NodeName = '2012r2-dc'
-        }
-    )
 }
 ```
 

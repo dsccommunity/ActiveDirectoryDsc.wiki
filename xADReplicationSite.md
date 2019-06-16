@@ -14,10 +14,11 @@
 
 ### Example 1
 
-In this example, we will create an Active Directory replication site called 'Seattle'.
+This configuration will create an Active Directory replication site
+called 'Seattle'.
 
 ```powershell
-configuration CreateADReplicationSite
+Configuration CreateADReplicationSite_Config
 {
     Import-DscResource -Module xActiveDirectory
 
@@ -34,12 +35,12 @@ configuration CreateADReplicationSite
 
 ### Example 2
 
-In this example, we will create an Active Directory replication site called 'Seattle'.
-If the 'Default-First-Site-Name' site exists, it will rename this site instead of create a new one.
-
+This configuration will create an Active Directory replication site called
+'Seattle'. If the 'Default-First-Site-Name' site exists, it will rename
+this site instead of create a new one.
 
 ```powershell
-configuration CreateADReplicationSiteRenameDefault
+Configuration CreateADReplicationSiteRenameDefault_Config
 {
     Import-DscResource -Module xActiveDirectory
 
@@ -57,10 +58,11 @@ configuration CreateADReplicationSiteRenameDefault
 
 ### Example 3
 
-In this example, we will remove the Active Directory replication site called 'Cupertino'.
+This configuration will remove the Active Directory replication site
+called 'Cupertino'.
 
 ```powershell
-configuration RemoveADReplicationSite
+Configuration RemoveADReplicationSite_Config
 {
     Import-DscResource -Module xActiveDirectory
 

@@ -29,10 +29,10 @@ The xADGroup DSC resource will manage groups within Active Directory.
 
 ### Example 1
 
-This example creates a new domain-local group in contoso
+This configuration will create a new domain-local group
 
 ```powershell
-configuration NewGroup
+Configuration NewGroup_Config
 {
     Param(
         [parameter(Mandatory = $true)]
@@ -70,10 +70,10 @@ configuration NewGroup
 
 ### Example 2
 
-This example creates a new domain-local group in contoso with three members.
+This configuration will create a new domain-local group with three members.
 
 ```powershell
-configuration NewGroupWithMembers
+Configuration NewGroupWithMembers_Config
 {
     Import-DscResource -ModuleName xActiveDirectory
 
@@ -91,10 +91,11 @@ configuration NewGroupWithMembers
 
 ### Example 3
 
-This example creates a new domain-local group in contoso with three members in different domains.
+This configuration will create a new domain-local group in contoso with
+three members in different domains.
 
 ```powershell
-configuration NewGroupMultidomainMembers
+Configuration NewGroupMultidomainMembers_Config
 {
     Import-DscResource -ModuleName xActiveDirectory
 

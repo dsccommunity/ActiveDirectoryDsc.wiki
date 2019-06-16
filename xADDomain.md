@@ -24,20 +24,11 @@ The xADDomain resource creates a new domain in a new forest or a child domain in
 
 ### Example 1
 
-This example will create a new domain with a new forest and a forest functional level of Server 2016
+This configuration will create a new domain with a new forest and a forest
+functional level of Server 2016.
 
 ```powershell
-$ConfigurationData = @{
-    AllNodes = @(
-        @{
-            NodeName   = 'localhost'
-            FFL        = 'WinThreshold'
-            DomainName = 'contoso.com'
-        }
-    )
-}
-
-configuration NewForest
+Configuration NewForest_Config
 {
     param
     (
@@ -72,25 +63,25 @@ configuration NewForest
         }
     }
 }
+
+$ConfigurationData = @{
+    AllNodes = @(
+        @{
+            NodeName   = 'localhost'
+            FFL        = 'WinThreshold'
+            DomainName = 'contoso.com'
+        }
+    )
+}
 ```
 
 ### Example 2
 
-This example will create a new child domain in an existing forest with a Domain Functional Level of Windows Server 2012R2
+This configuration will create a new child domain in an existing forest with
+a Domain Functional Level of Windows Server 2012R2.
 
 ```powershell
-$ConfigurationData = @{
-    AllNodes = @(
-        @{
-            NodeName     = 'localhost'
-            DFL          = 'Win2012R2'
-            DomainName   = 'child'
-            ParentDomain = 'contoso.com'
-        }
-    )
-}
-
-configuration NewChildDomain
+Configuration NewChildDomain_Config
 {
     param
     (
@@ -126,14 +117,26 @@ configuration NewChildDomain
         }
     }
 }
+
+$ConfigurationData = @{
+    AllNodes = @(
+        @{
+            NodeName     = 'localhost'
+            DFL          = 'Win2012R2'
+            DomainName   = 'child'
+            ParentDomain = 'contoso.com'
+        }
+    )
+}
 ```
 
 ### Example 3
 
-In this example, we create a domain, and then create a child domain on another node.
+This configuration will create a domain, and then create a child domain on
+another node.
 
 ```powershell
-Configuration NewForestwithParentAndChildDomain
+Configuration NewForestwithParentAndChildDomain_Config
 {
     param
     (
@@ -247,11 +250,13 @@ $ConfigurationData = @{
 
 ### Example 4
 
-In the following example configuration, a highly available domain is created by adding a second domain controller to the newly created domain.
-This example uses the xWaitForDomain resource to ensure that the domain is present before the second domain controller is added.
+This configuration will create a highly available domain by adding
+a second domain controller to the newly created domain.
+The xWaitForDomain resource is used to ensure that the domain is
+present before the second domain controller is added.
 
 ```powershell
-Configuration NewDomainWithTwoDCs
+Configuration NewDomainWithTwoDCs_Config
 {
     param
     (
@@ -322,6 +327,7 @@ Configuration NewDomainWithTwoDCs
         }
     }
 }
+
 # Configuration Data for AD
 $ConfigurationData = @{
     AllNodes = @(

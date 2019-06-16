@@ -26,10 +26,10 @@ The xADManagedServiceAccount DSC resource will manage Managed Service Accounts (
 
 ### Example 1
 
-In this example we will create a managed service account.
+This configuration will create a managed service account.
 
 ```powershell
-configuration CreateManagedServiceAccount
+Configuration CreateManagedServiceAccount_Config
 {
     Import-DscResource -Module xActiveDirectory
 
@@ -46,10 +46,10 @@ configuration CreateManagedServiceAccount
 
 ### Example 2
 
-In this example we will create a managed service account.
+This configuration will create a group managed service account.
 
 ```powershell
-configuration CreateGroupManagedServiceAccount
+Configuration CreateGroupManagedServiceAccount_Config
 {
     Import-DscResource -Module xActiveDirectory
 
@@ -68,10 +68,10 @@ configuration CreateGroupManagedServiceAccount
 
 ### Example 3
 
-In this example we will create a managed service account.
+This configuration will create a group managed service account with members.
 
 ```powershell
-configuration CreateGroupManagedServiceAccountWithMembers
+Configuration CreateGroupManagedServiceAccountWithMembers_Config
 {
     Import-DscResource -Module xActiveDirectory
 

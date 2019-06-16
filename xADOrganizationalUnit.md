@@ -20,10 +20,11 @@ The xADOrganizational Unit DSC resource will manage OUs within Active Directory.
 
 ### Example 1
 
-In this example, we add an Active Directory organizational unit to the 'example.com' domain root.
+This configuration will add an Active Directory organizational unit to the
+domain.
 
 ```powershell
-configuration CreateADOU
+Configuration CreateADOU_Config
 {
     Param(
         [parameter(Mandatory = $true)]

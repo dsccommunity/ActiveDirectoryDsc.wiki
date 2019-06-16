@@ -20,12 +20,12 @@ The xADKDSKey DSC resource will manage KDS Root Keys within Active Directory.
 
 ### Example 1
 
-In this example we will create a KDS root key. If you set the date to a time slightly
-ahead in the future, you won't be able to use the key for at least 10 hours from the creation
-time
+This configuration will create a KDS root key. If the date is set to a time
+slightly ahead in the future, the key won't be usable for at least 10 hours
+from the creation time.
 
 ```powershell
-configuration CreateKDSRootKey
+Configuration CreateKDSRootKey_Config
 {
     Import-DscResource -Module xActiveDirectory
 
@@ -43,12 +43,13 @@ configuration CreateKDSRootKey
 
 ### Example 2
 
-In this example we will create a KDS root key in the past. This will allow you to use the
-key right away, but if all the domain controllers haven't replicated yet, there may be issues
-when retrieving the gMSA password. Use with caution
+This configuration will create a KDS root key in the past. This will allow
+the key to be used right away, but if all the domain controllers haven't
+replicated yet, there may be issues when retrieving the gMSA password.
+Use with caution
 
 ```powershell
-configuration CreateKDSRootKeyInPast
+Configuration CreateKDSRootKeyInPast_Config
 {
     Import-DscResource -Module xActiveDirectory
 
@@ -66,12 +67,12 @@ configuration CreateKDSRootKeyInPast
 
 ### Example 3
 
-In this example we will remove the last KDS root key. Use with caution. If you have
-gMSAs installed on the network, they will not be able to reset the their passwords
-and it may cause services to come down
+This configuration will remove the last KDS root key. Use with caution.
+If gMSAs are installed on the network, they will not be able to reset
+their passwords and it may cause services to fail.
 
 ```powershell
-configuration CreateKDSRootKeyRemoveLastKey
+Configuration CreateKDSRootKeyRemoveLastKey_Config
 {
     Import-DscResource -Module xActiveDirectory
 

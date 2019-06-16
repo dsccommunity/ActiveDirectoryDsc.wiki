@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DomainName** | Key | String |  ||
-| **DomainUserCredential** | Write | PSCredential |  ||
-| **RetryIntervalSec** | Write | uint64 |  ||
-| **RetryCount** | Write | uint32 |  ||
-| **RebootRetryCount** | Write | uint32 |  ||
+| **DomainName** | Key | String | The name of the AD Domain to wait for. ||
+| **DomainUserCredential** | Write | PSCredential | The user account credentials to use to perform this task. ||
+| **RetryIntervalSec** | Write | uint64 | The interval in seconds between retry attempts. ||
+| **RetryCount** | Write | uint32 | The number of retries before failing. ||
+| **RebootRetryCount** | Write | uint32 | The number of times to reboot after failing and then restart retrying. ||
 
 ## Description
 

@@ -45,6 +45,7 @@
 | **Manager** | Write | String | Specifies the user's manager specified as a Distinguished Name (ldapDisplayName 'manager') ||
 | **Enabled** | Write | Boolean | Specifies if the account is enabled (default True) ||
 | **CannotChangePassword** | Write | Boolean | Specifies whether the account password can be changed ||
+| **ChangePasswordAtLogon** | Write | Boolean | Specifies whether the account password must be changed during the next logon attempt. This cannot be set to true if the PasswordNeverExpires property is also set to true ||
 | **PasswordNeverExpires** | Write | Boolean | Specifies whether the password of an account can expire ||
 | **DomainController** | Write | String | Specifies the Active Directory Domain Services instance to use to perform the task. ||
 | **DomainAdministratorCredential** | Write | PSCredential | Specifies the user account credentials to use to perform this task ||
@@ -61,11 +62,11 @@
 
 ### Example 1
 
-In this example we will create a user with a managed password.
+This configuration will create a user with a managed password.
 This might be used to manage the lifecycle of a service account.
 
 ```powershell
-configuration CreateUserAndManagePassword
+Configuration CreateUserAndManagePassword_Config
 {
     param
     (
@@ -93,11 +94,12 @@ configuration CreateUserAndManagePassword
 
 ### Example 2
 
-In this example we will create a user with a password and then ignore when the password has changed.
-This might be used with a traditional user account where a managed password is not desired.
+This configuration will create a user with a password and then ignore
+when the password has changed. This might be used with a traditional
+user account where a managed password is not desired.
 
 ```powershell
-configuration CreateUserAndIgnorePasswordChanges
+Configuration CreateUserAndIgnorePasswordChanges_Config
 {
     param
     (

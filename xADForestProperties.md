@@ -21,11 +21,12 @@ The xADForestProperties DSC resource will manage User Principal Name (UPN) suffi
 
 ### Example 1
 
-This example manages the Service and User Principal name suffixes in the Consto.com
-forest by replacing any existing suffixes with the ones specified in the configuration.
+This configuation will manage the Service and User Principal name suffixes
+in the forest by replacing any existing suffixes with the ones specified
+in the configuration.
 
 ```powershell
-configuration ReplaceForestProperties
+Configuration ReplaceForestProperties_Config
 {
     Param
     (
@@ -64,18 +65,17 @@ $parameters = @{
     ForestName                 = 'contoso.com'
     UserPrincipalNameSuffix    = 'fabrikam.com', 'industry.com'
     ServicePrincipalNameSuffix = 'corporate.com'
-    OutputPath                 = 'c:\output'
 }
 ```
 
 ### Example 2
 
-This example manages the Service and User Principal name suffixes in the Consto.com
-forest by adding and removing the desired suffixes.  This will not overwrite existing
-suffixes in the forest.
+This configuration will manage the Service and User Principal name suffixes in
+the forest by adding and removing the desired suffixes. This will not overwrite
+existing suffixes in the forest.
 
 ```powershell
-configuration AddRemoveForestProperties
+Configuration AddRemoveForestProperties_Config
 {
     Import-DscResource -ModuleName xActiveDirectory
 

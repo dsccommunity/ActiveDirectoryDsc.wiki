@@ -25,10 +25,11 @@ The xADDomainDefaultPasswordPolicy DSC resource will manage an Active Directory 
 
 ### Example 1
 
-In this example, we configure an Active Directory domain's default password policy to set the minimum password length and complexity.
+This configuration will set an Active Directory domain's default password
+policy to set the minimum password length and complexity.
 
 ```powershell
-configuration ConfigureDefaultPasswordPolicy
+Configuration ConfigureDefaultPasswordPolicy_Config
 {
     Param
     (

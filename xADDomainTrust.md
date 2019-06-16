@@ -17,10 +17,11 @@
 
 ### Example 1
 
-This example will create a new one way inbound trust between two domains.
+This configuration will create a new one way inbound trust between two
+domains.
 
 ```powershell
-Configuration NewOneWayTrust
+Configuration NewOneWayTrust_Config
 {
     param
     (
