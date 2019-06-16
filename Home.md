@@ -1,12 +1,12 @@
 # Welcome to the xActiveDirectory wiki
 
 Here you will find all the information you need to make use of the xActiveDirectory
-DSC resources, including details of the resources that are available, current
-capabilities and known issues, and information to help plan a DSC based
-implementation of xActiveDirectory.
+DSC resources in the latest release (the code that is part of the master branch). This includes details of the resources that are available, currentcapabilities and known issues, and information to help plan a DSC based implementation of xActiveDirectory.
 
 Please leave comments, feature requests, and bug reports in then
 [issues section](../issues) for this module.
+
+_This wiki is currently updated manually by a maintainer (using automatically generated documentation by the CI pipeline), so there can be some delay before this wiki is updated for the latest release._
 
 ## Getting started
 
