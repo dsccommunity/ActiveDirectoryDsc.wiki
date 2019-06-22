@@ -34,7 +34,8 @@ This configuration will create a new domain-local group
 ```powershell
 Configuration NewGroup_Config
 {
-    Param(
+    param
+    (
         [parameter(Mandatory = $true)]
         [System.String]
         $GroupName,
@@ -54,9 +55,9 @@ Configuration NewGroup_Config
 
     Import-DscResource -Module xActiveDirectory
 
-    Node $AllNodes.NodeName
+    Node localhost
     {
-        xADGroup ExampleGroup
+        xADGroup 'ExampleGroup'
         {
             GroupName   = $GroupName
             GroupScope  = $Scope
@@ -79,7 +80,7 @@ Configuration NewGroupWithMembers_Config
 
     node localhost
     {
-        xADGroup dl1
+        xADGroup 'dl1'
         {
             GroupName  = 'DL_APP_1'
             GroupScope = 'DomainLocal'
@@ -95,13 +96,13 @@ This configuration will create a new domain-local group in contoso with
 three members in different domains.
 
 ```powershell
-Configuration NewGroupMultidomainMembers_Config
+Configuration NewGroupMultiDomainMembers_Config
 {
     Import-DscResource -ModuleName xActiveDirectory
 
     node localhost
     {
-        xADGroup dl1
+        xADGroup 'dl1'
         {
             GroupName           = 'DL_APP_1'
             GroupScope          = 'DomainLocal'

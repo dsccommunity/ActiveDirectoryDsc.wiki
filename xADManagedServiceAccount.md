@@ -20,7 +20,8 @@
 
 ## Description
 
-The xADManagedServiceAccount DSC resource will manage Managed Service Accounts (MSAs) within Active Directory.
+The xADManagedServiceAccount DSC resource will manage Single and Group Managed Service Accounts (MSAs) within Active Directory. A Managed Service Account is a managed domain account that provides automatic password management, simplified service principal name (SPN) management and the ability to delegate management to other administrators.
+A Single Managed Service Account can only be used on a single computer, whereas a Group Managed Service Account can be shared across multiple computers.
 
 ## Examples
 
@@ -35,7 +36,7 @@ Configuration CreateManagedServiceAccount_Config
 
     Node localhost
     {
-        xADManagedServiceAccount ExampleSingleMSA
+        xADManagedServiceAccount 'ExampleSingleMSA'
         {
             Ensure             = 'Present'
             ServiceAccountName = 'Service01'
@@ -55,7 +56,7 @@ Configuration CreateGroupManagedServiceAccount_Config
 
     Node localhost
     {
-        xADManagedServiceAccount ExampleGroupMSA
+        xADManagedServiceAccount 'ExampleGroupMSA'
         {
             Ensure             = 'Present'
             ServiceAccountName = 'Service01'
@@ -77,7 +78,7 @@ Configuration CreateGroupManagedServiceAccountWithMembers_Config
 
     Node localhost
     {
-        xADManagedServiceAccount AddingMembersUsingSamAccountName
+        xADManagedServiceAccount 'AddingMembersUsingSamAccountName'
         {
             Ensure             = 'Present'
             ServiceAccountName = 'Service01'
@@ -86,7 +87,7 @@ Configuration CreateGroupManagedServiceAccountWithMembers_Config
             Members            = 'User01', 'Computer01$'
         }
 
-        xADManagedServiceAccount AddingMembersUsingDN
+        xADManagedServiceAccount 'AddingMembersUsingDN'
         {
             Ensure             = 'Present'
             ServiceAccountName = 'Service02'

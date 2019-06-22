@@ -14,7 +14,7 @@
 
 ## Description
 
-The xADKDSKey DSC resource will manage KDS Root Keys within Active Directory.
+The xADKDSKey DSC resource will manage KDS Root Keys within Active Directory. The KDS root keys are used to begin generating Group Managed Service Account (gMSA) passwords.
 
 ## Examples
 
@@ -31,7 +31,7 @@ Configuration CreateKDSRootKey_Config
 
     Node localhost
     {
-        xADKDSKey ExampleKDSRootKey
+        xADKDSKey 'ExampleKDSRootKey'
         {
             Ensure        = 'Present'
             EffectiveTime = '1/1/2030 13:00'
@@ -55,7 +55,7 @@ Configuration CreateKDSRootKeyInPast_Config
 
     Node localhost
     {
-        xADKDSKey ExampleKDSRootKeyInPast
+        xADKDSKey 'ExampleKDSRootKeyInPast'
         {
             Ensure                   = 'Present'
             EffectiveTime            = '1/1/1999 13:00'
@@ -78,7 +78,7 @@ Configuration CreateKDSRootKeyRemoveLastKey_Config
 
     Node localhost
     {
-        xADKDSKey ExampleKDSRootKeyForceRemove
+        xADKDSKey 'ExampleKDSRootKeyForceRemove'
         {
             Ensure        = 'Absent'
             EffectiveTime = '1/1/2030 13:00'

@@ -13,6 +13,8 @@
 
 ## Description
 
+The xADDomainTrust DSC resource will manage Domain Trusts within Active Directory. A trust is a relationship, which you establish between domains, that makes it possible for users in one domain to be authenticated by a domain controller in the other domain.
+
 ## Examples
 
 ### Example 1
@@ -25,18 +27,24 @@ Configuration NewOneWayTrust_Config
 {
     param
     (
-        [Parameter(Mandatory)]
-        [String]$SourceDomain,
-        [Parameter(Mandatory)]
-        [String]$TargetDomain,
-        [Parameter(Mandatory)]
-        [PSCredential]$TargetDomainAdminCred
+        [Parameter(Mandatory = $true)]
+        [System.String]
+        $SourceDomain,
+
+        [Parameter(Mandatory = $true)]
+        [System.String]
+        $TargetDomain,
+
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $TargetDomainAdminCred
     )
 
     Import-DscResource -module xActiveDirectory
-    Node $AllNodes.NodeName
+
+    node localhost
     {
-        xADDomainTrust trust
+        xADDomainTrust 'Trust'
         {
             Ensure                              = 'Present'
             SourceDomainName                    = $SourceDomain

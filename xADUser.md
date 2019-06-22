@@ -43,6 +43,9 @@
 | **Pager** | Write | String | Specifies the user's pager number (ldapDisplayName 'pager') ||
 | **IPPhone** | Write | String | Specifies the user's IP telephony phone number (ldapDisplayName 'ipPhone') ||
 | **Manager** | Write | String | Specifies the user's manager specified as a Distinguished Name (ldapDisplayName 'manager') ||
+| **LogonWorkstations** | Write | String | Specifies the computers that the user can access. To specify more than one computer, create a single comma-separated list. You can identify a computer by using the Security Account Manager (SAM) account name (sAMAccountName) or the DNS host name of the computer. The SAM account name is the same as the NetBIOS name of the computer. The LDAP display name (ldapDisplayName) for this property is userWorkStations. ||
+| **Organization** | Write | String | Specifies the user's organization. This parameter sets the Organization property of a user object. The LDAP display name (ldapDisplayName) of this property is o. ||
+| **OtherName** | Write | String | Specifies a name in addition to a user's given name and surname, such as the user's middle name. This parameter sets the OtherName property of a user object. The LDAP display name (ldapDisplayName) of this property is middleName. ||
 | **Enabled** | Write | Boolean | Specifies if the account is enabled (default True) ||
 | **CannotChangePassword** | Write | Boolean | Specifies whether the account password can be changed ||
 | **ChangePasswordAtLogon** | Write | Boolean | Specifies whether the account password must be changed during the next logon attempt. This cannot be set to true if the PasswordNeverExpires property is also set to true ||
@@ -54,9 +57,17 @@
 | **TrustedForDelegation** | Write | Boolean | Specifies whether an account is trusted for Kerberos delegation (default $false) ||
 | **RestoreFromRecycleBin** | Write | Boolean | Try to restore the user object from the recycle bin before creating a new one. ||
 | **ServicePrincipalNames** | Write | String[] | Specifies the service principal names for the user account. ||
+| **ProxyAddresses** | Write | String[] | Specifies the proxy addresses for the user account. ||
+| **AccountNotDelegated** | Write | Boolean | Indicates whether the security context of the user is delegated to a service.  When this parameter is set to true, the security context of the account is not delegated to a service even when the service account is set as trusted for Kerberos delegation. This parameter sets the AccountNotDelegated property for an Active Directory account. This parameter also sets the ADS_UF_NOT_DELEGATED flag of the Active Directory User Account Control (UAC) attribute. ||
+| **AllowReversiblePasswordEncryption** | Write | Boolean | Indicates whether reversible password encryption is allowed for the account. This parameter sets the AllowReversiblePasswordEncryption property of the account. This parameter also sets the ADS_UF_ENCRYPTED_TEXT_PASSWORD_ALLOWED flag of the Active Directory User Account Control (UAC) attribute. ||
+| **CompoundIdentitySupported** | Write | Boolean | Specifies whether an account supports Kerberos service tickets which includes the authorization data for the user's device. This value sets the compound identity supported flag of the Active Directory msDS-SupportedEncryptionTypes attribute. ||
+| **PasswordNotRequired** | Write | Boolean | Specifies whether the account requires a password. A password is not required for a new account. This parameter sets the PasswordNotRequired property of an account object. ||
+| **SmartcardLogonRequired** | Write | Boolean | Specifies whether a smart card is required to logon. This parameter sets the SmartCardLoginRequired property for a user object. This parameter also sets the ADS_UF_SMARTCARD_REQUIRED flag of the Active Directory User Account Control attribute. ||
 | **DistinguishedName** | Read | String | Returns the X.500 path of the object ||
 
 ## Description
+
+The xADUser DSC resource will manage Users within Active Directory.
 
 ## Examples
 
@@ -78,15 +89,15 @@ Configuration CreateUserAndManagePassword_Config
 
     Import-DscResource -Module xActiveDirectory
 
-    Node $AllNodes.NodeName
+    Node localhost
     {
-        xADUser Contoso\ExampleUser
+        xADUser 'Contoso\ExampleUser'
         {
             Ensure     = 'Present'
-            UserName   = "ExampleUser"
+            UserName   = 'ExampleUser'
             Password   = $Password
-            DomainName = "contoso.com"
-            Path       = "CN=Users,DC=contoso,DC=com"
+            DomainName = 'contoso.com'
+            Path       = 'CN=Users,DC=contoso,DC=com'
         }
     }
 }
@@ -111,16 +122,16 @@ Configuration CreateUserAndIgnorePasswordChanges_Config
 
     Import-DscResource -Module xActiveDirectory
 
-    Node $AllNodes.NodeName
+    Node localhost
     {
-        xADUser Contoso\ExampleUser
+        xADUser 'Contoso\ExampleUser'
         {
             Ensure              = 'Present'
-            UserName            = "ExampleUser"
+            UserName            = 'ExampleUser'
             Password            = $Password
             PasswordNeverResets = $true
-            DomainName          = "contoso.com"
-            Path                = "CN=Users,DC=contoso,DC=com"
+            DomainName          = 'contoso.com'
+            Path                = 'CN=Users,DC=contoso,DC=com'
         }
     }
 }

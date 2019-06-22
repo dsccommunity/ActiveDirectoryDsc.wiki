@@ -40,15 +40,16 @@ Configuration NewForest_Config
 
     Import-DscResource -ModuleName PSDscResources
     Import-DscResource -ModuleName xActiveDirectory
+
     node $AllNodes.NodeName
     {
-        WindowsFeature ADDS
+        WindowsFeature 'ADDS'
         {
             Name   = 'AD-Domain-Services'
             Ensure = 'Present'
         }
 
-        WindowsFeature RSAT
+        WindowsFeature 'RSAT'
         {
             Name   = 'RSAT-AD-PowerShell'
             Ensure = 'Present'
@@ -93,15 +94,16 @@ Configuration NewChildDomain_Config
 
     Import-DscResource -ModuleName PSDscResources
     Import-DscResource -ModuleName xActiveDirectory
+
     node $AllNodes.NodeName
     {
-        WindowsFeature ADDS
+        WindowsFeature 'ADDS'
         {
             Name   = 'AD-Domain-Services'
             Ensure = 'Present'
         }
 
-        WindowsFeature RSAT
+        WindowsFeature 'RSAT'
         {
             Name   = 'RSAT-AD-PowerShell'
             Ensure = 'Present'
@@ -136,111 +138,114 @@ This configuration will create a domain, and then create a child domain on
 another node.
 
 ```powershell
-Configuration NewForestwithParentAndChildDomain_Config
+Configuration NewForestWithParentAndChildDomain_Config
 {
     param
     (
-        [Parameter(Mandatory)]
-        [pscredential]$safemodeAdministratorCred,
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $SafemodeAdministratorCred,
 
-        [Parameter(Mandatory)]
-        [pscredential]$domainCred,
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $DomainCred,
 
-        [Parameter(Mandatory)]
-        [pscredential]$DNSDelegationCred,
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $DnsDelegationCred,
 
-        [Parameter(Mandatory)]
-        [pscredential]$NewADUserCred
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $NewADUserCred
     )
 
     Import-DscResource -ModuleName xActiveDirectory
 
-    Node $AllNodes.Where{ $_.Role -eq "Parent DC" }.Nodename
+    Node $AllNodes.Where{ $_.Role -eq 'Parent DC' }.NodeName
     {
-        WindowsFeature ADDSInstall
+        WindowsFeature 'ADDSInstall'
         {
-            Ensure = "Present"
-            Name   = "AD-Domain-Services"
+            Ensure = 'Present'
+            Name   = 'AD-Domain-Services'
         }
 
-        xADDomain FirstDS
+        xADDomain 'FirstDS'
         {
             DomainName                    = $Node.DomainName
             DomainAdministratorCredential = $domainCred
-            SafemodeAdministratorPassword = $safemodeAdministratorCred
-            DnsDelegationCredential       = $DNSDelegationCred
-            DependsOn                     = "[WindowsFeature]ADDSInstall"
+            SafemodeAdministratorPassword = $SafemodeAdministratorCred
+            DnsDelegationCredential       = $DnsDelegationCred
+            DependsOn                     = '[WindowsFeature]ADDSInstall'
         }
 
-        xWaitForADDomain DscForestWait
+        xWaitForADDomain 'DscForestWait'
         {
             DomainName           = $Node.DomainName
             DomainUserCredential = $domainCred
             RetryCount           = $Node.RetryCount
             RetryIntervalSec     = $Node.RetryIntervalSec
-            DependsOn            = "[xADDomain]FirstDS"
+            DependsOn            = '[xADDomain]FirstDS'
         }
 
-        xADUser FirstUser
+        xADUser 'FirstUser'
         {
             DomainName                    = $Node.DomainName
             DomainAdministratorCredential = $domaincred
-            UserName                      = "dummy"
+            UserName                      = 'dummy'
             Password                      = $NewADUserCred
-            Ensure                        = "Present"
-            DependsOn                     = "[xWaitForADDomain]DscForestWait"
+            Ensure                        = 'Present'
+            DependsOn                     = '[xWaitForADDomain]DscForestWait'
         }
 
     }
 
-    Node $AllNodes.Where{ $_.Role -eq "Child DC" }.Nodename
+    Node $AllNodes.Where{ $_.Role -eq 'Child DC' }.NodeName
     {
-        WindowsFeature ADDSInstall
+        WindowsFeature 'ADDSInstall'
         {
-            Ensure = "Present"
-            Name   = "AD-Domain-Services"
+            Ensure = 'Present'
+            Name   = 'AD-Domain-Services'
         }
 
-        xWaitForADDomain DscForestWait
+        xWaitForADDomain 'DscForestWait'
         {
             DomainName           = $Node.ParentDomainName
             DomainUserCredential = $domainCred
             RetryCount           = $Node.RetryCount
             RetryIntervalSec     = $Node.RetryIntervalSec
-            DependsOn            = "[WindowsFeature]ADDSInstall"
+            DependsOn            = '[WindowsFeature]ADDSInstall'
         }
 
-        xADDomain ChildDS
+        xADDomain 'ChildDS'
         {
             DomainName                    = $Node.DomainName
             ParentDomainName              = $Node.ParentDomainName
             DomainAdministratorCredential = $domainCred
-            SafemodeAdministratorPassword = $safemodeAdministratorCred
-            DependsOn                     = "[xWaitForADDomain]DscForestWait"
+            SafemodeAdministratorPassword = $SafemodeAdministratorCred
+            DependsOn                     = '[xWaitForADDomain]DscForestWait'
         }
     }
 }
 
 $ConfigurationData = @{
-
     AllNodes = @(
         @{
-            Nodename         = "dsc-testNode1"
-            Role             = "Parent DC"
-            DomainName       = "dsc-test.contoso.com"
-            CertificateFile  = "C:\publicKeys\targetNode.cer"
-            Thumbprint       = "AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8"
+            NodeName         = 'dsc-testNode1'
+            Role             = 'Parent DC'
+            DomainName       = 'dsc-test.contoso.com'
+            CertificateFile  = 'C:\publicKeys\targetNode.cer'
+            Thumbprint       = 'AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8'
             RetryCount       = 50
             RetryIntervalSec = 30
         },
 
         @{
-            Nodename         = "dsc-testNode2"
-            Role             = "Child DC"
-            DomainName       = "dsc-child"
-            ParentDomainName = "dsc-test.contoso.com"
-            CertificateFile  = "C:\publicKeys\targetNode.cer"
-            Thumbprint       = "AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8"
+            NodeName         = 'dsc-testNode2'
+            Role             = 'Child DC'
+            DomainName       = 'dsc-child'
+            ParentDomainName = 'dsc-test.contoso.com'
+            CertificateFile  = 'C:\publicKeys\targetNode.cer'
+            Thumbprint       = 'AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8'
             RetryCount       = 50
             RetryIntervalSec = 30
         }
@@ -260,70 +265,85 @@ Configuration NewDomainWithTwoDCs_Config
 {
     param
     (
-        [Parameter(Mandatory)]
-        [pscredential]$safemodeAdministratorCred,
-        [Parameter(Mandatory)]
-        [pscredential]$domainCred,
-        [Parameter(Mandatory)]
-        [pscredential]$DNSDelegationCred,
-        [Parameter(Mandatory)]
-        [pscredential]$NewADUserCred
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $SafemodeAdministratorCred,
+
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $domainCred,
+
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $DNSDelegationCred,
+
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $NewADUserCred
     )
+
     Import-DscResource -ModuleName xActiveDirectory
-    Node $AllNodes.Where{ $_.Role -eq "Primary DC" }.Nodename
+
+    Node $AllNodes.Where{ $_.Role -eq 'Primary DC' }.NodeName
     {
-        WindowsFeature ADDSInstall
+        WindowsFeature 'ADDSInstall'
         {
-            Ensure = "Present"
-            Name   = "AD-Domain-Services"
+            Ensure = 'Present'
+            Name   = 'AD-Domain-Services'
         }
-        xADDomain FirstDS
+
+        xADDomain 'FirstDS'
         {
             DomainName                    = $Node.DomainName
             DomainAdministratorCredential = $domainCred
-            SafemodeAdministratorPassword = $safemodeAdministratorCred
+            SafemodeAdministratorPassword = $SafemodeAdministratorCred
             DnsDelegationCredential       = $DNSDelegationCred
-            DependsOn                     = "[WindowsFeature]ADDSInstall"
+            DependsOn                     = '[WindowsFeature]ADDSInstall'
         }
-        xWaitForADDomain DscForestWait
+
+        xWaitForADDomain 'DscForestWait'
         {
             DomainName           = $Node.DomainName
             DomainUserCredential = $domainCred
             RetryCount           = $Node.RetryCount
             RetryIntervalSec     = $Node.RetryIntervalSec
-            DependsOn            = "[xADDomain]FirstDS"
+            DependsOn            = '[xADDomain]FirstDS'
         }
-        xADUser FirstUser
+
+        xADUser 'FirstUser'
         {
             DomainName                    = $Node.DomainName
             DomainAdministratorCredential = $domainCred
-            UserName                      = "dummy"
+            UserName                      = 'dummy'
             Password                      = $NewADUserCred
-            Ensure                        = "Present"
-            DependsOn                     = "[xWaitForADDomain]DscForestWait"
+            Ensure                        = 'Present'
+            DependsOn                     = '[xWaitForADDomain]DscForestWait'
         }
     }
-    Node $AllNodes.Where{ $_.Role -eq "Replica DC" }.Nodename
+
+    Node $AllNodes.Where{ $_.Role -eq 'Replica DC' }.NodeName
     {
-        WindowsFeature ADDSInstall
+        WindowsFeature 'ADDSInstall'
         {
-            Ensure = "Present"
-            Name   = "AD-Domain-Services"
+            Ensure = 'Present'
+            Name   = 'AD-Domain-Services'
         }
-        xWaitForADDomain DscForestWait
+
+        xWaitForADDomain 'DscForestWait'
         {
             DomainName           = $Node.DomainName
             DomainUserCredential = $domainCred
             RetryCount           = $Node.RetryCount
             RetryIntervalSec     = $Node.RetryIntervalSec
-            DependsOn            = "[WindowsFeature]ADDSInstall"
+            DependsOn            = '[WindowsFeature]ADDSInstall'
         }
-        xADDomainController SecondDC
+
+        xADDomainController 'SecondDC'
         {
             DomainName                    = $Node.DomainName
             DomainAdministratorCredential = $domainCred
-            SafemodeAdministratorPassword = $safemodeAdministratorCred
-            DependsOn                     = "[xWaitForADDomain]DscForestWait"
+            SafemodeAdministratorPassword = $SafemodeAdministratorCred
+            DependsOn                     = '[xWaitForADDomain]DscForestWait'
         }
     }
 }
@@ -332,20 +352,20 @@ Configuration NewDomainWithTwoDCs_Config
 $ConfigurationData = @{
     AllNodes = @(
         @{
-            Nodename         = "dsc-testNode1"
-            Role             = "Primary DC"
-            DomainName       = "dsc-test.contoso.com"
-            CertificateFile  = "C:\publicKeys\targetNode.cer"
-            Thumbprint       = "AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8"
+            NodeName         = 'dsc-testNode1'
+            Role             = 'Primary DC'
+            DomainName       = 'dsc-test.contoso.com'
+            CertificateFile  = 'C:\publicKeys\targetNode.cer'
+            Thumbprint       = 'AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8'
             RetryCount       = 20
             RetryIntervalSec = 30
         },
         @{
-            Nodename         = "dsc-testNode2"
-            Role             = "Replica DC"
-            DomainName       = "dsc-test.contoso.com"
-            CertificateFile  = "C:\publicKeys\targetNode.cer"
-            Thumbprint       = "AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8"
+            NodeName         = 'dsc-testNode2'
+            Role             = 'Replica DC'
+            DomainName       = 'dsc-test.contoso.com'
+            CertificateFile  = 'C:\publicKeys\targetNode.cer'
+            Thumbprint       = 'AC23EA3A9E291A75757A556D0B71CBBF8C4F6FD8'
             RetryCount       = 20
             RetryIntervalSec = 30
         }
