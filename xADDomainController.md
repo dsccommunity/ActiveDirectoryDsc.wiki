@@ -252,7 +252,7 @@ Configuration RODC_Config
         }
 
         xADDomainController 'RODC' {
-            DomainName                    = 'svilen.local'
+            DomainName                    = 'contoso.com'
             DomainAdministratorCredential = $DomainAdministratorCredential
             SafemodeAdministratorPassword = $DomainAdministratorCredential
             ReadOnlyReplica               = $true
