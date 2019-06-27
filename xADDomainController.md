@@ -13,9 +13,6 @@
 | **SiteName** | Write | String | The name of the site this Domain Controller will be added to. ||
 | **InstallationMediaPath** | Write | String | The path of the media you want to use install the Domain Controller. ||
 | **IsGlobalCatalog** | Write | Boolean | Specifies if the domain controller will be a Global Catalog (GC). ||
-| **ReadOnlyReplica** | Write | Boolean | Indicates that the cmdlet installs the domain controller as an RODC for an existing domain. ||
-| **AllowPasswordReplicationAccountName** | Write | String[]| Specifies an array of names of user accounts, group accounts, and computer accounts whose passwords can be replicated to this RODC. ||
-| **DenyPasswordReplicationAccountName** | Write | String[]| Specifies the names of user accounts, group accounts, and computer accounts whose passwords are not to be replicated to this RODC.||
 | **Ensure** | Read | String | The state of the Domain Controller. ||
 
 ## Description
@@ -30,6 +27,10 @@ controllers in Active Directory.
 >information from another domain controller.
 >Make sure to use a correct domain account with the correct permission as
 >the account for the parameter `DomainAdministratorCredential`.
+
+## Requirements
+
+* Target machine must be running Windows Server 2008 R2 or later.
 
 ## Examples
 
@@ -210,57 +211,3 @@ Configuration AddDomainControllerToDomainUsingIFM_Config
 }
 ```
 
-### Example 4
-
-This configuration will add a read-only domain controller to the domain
-contoso.com and specify a list of account, whose passwords are allowed/denied for synchronisation.
-```powershell
-Configuration RODC_Config
-{
-    param
-    (
-        [Parameter(Mandatory = $true)]
-        [ValidateNotNullOrEmpty()]
-        [System.Management.Automation.PSCredential]
-        $DomainAdministratorCredential
-    )
-
-    Import-DscResource -ModuleName PSDscResources
-    Import-DscResource -ModuleName xActiveDirectory
-
-    node localhost
-    {
-        WindowsFeature 'InstallADDomainServicesFeature' {
-            Ensure = 'Present'
-            Name   = 'AD-Domain-Services'
-        }
-
-        WindowsFeature 'RSATADPowerShell' {
-            Ensure    = 'Present'
-            Name      = 'RSAT-AD-PowerShell'
-
-            DependsOn = '[WindowsFeature]InstallADDomainServicesFeature'
-        }
-
-        xWaitForADDomain 'WaitForestAvailability' {
-            DomainName           = 'contoso.com'
-            DomainUserCredential = $DomainAdministratorCredential
-            RetryCount           = 10
-            RetryIntervalSec     = 120
-
-            DependsOn            = '[WindowsFeature]RSATADPowerShell'
-        }
-
-        xADDomainController 'RODC' {
-            DomainName                    = 'contoso.com'
-            DomainAdministratorCredential = $DomainAdministratorCredential
-            SafemodeAdministratorPassword = $DomainAdministratorCredential
-            ReadOnlyReplica               = $true
-            SiteName = 'Default-First-Site-Name'
-            AllowPasswordReplicationAccountName = 'pvdi.test1','pvdi.test'
-            DenyPasswordReplicationAccountName =  'SVC_PVS','TA2SCVMM'
-            DependsOn                     = '[xWaitForADDomain]WaitForestAvailability'
-        }
-    }
-}
-```

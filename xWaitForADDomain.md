@@ -14,4 +14,31 @@
 
 The xWaitForADDomain resource is used to wait for Active Directory to become available.
 
+## Requirements
+
+* Target machine must be running Windows Server 2008 R2 or later.
+
+## Examples
+
+### Example 1
+
+This configuration will wait for an AD Domain to respond before returning.
+
+```powershell
+Configuration WaitForADDomain_Config
+{
+    Import-DscResource -Module xActiveDirectory
+
+    Node localhost
+    {
+        xWaitForADDomain 'contoso.com'
+        {
+            DomainName           = 'contoso.com'
+            RetryIntervalSec     = 60
+            RetryCount           = 10
+            RebootRetryCount     = 1
+        }
+    }
+}
+```
 

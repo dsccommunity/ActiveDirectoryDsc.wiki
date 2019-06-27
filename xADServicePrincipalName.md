@@ -12,4 +12,49 @@
 
 The xADServicePrincipalName DSC resource will manage service principal names. A service principal name (SPN) is a unique identifier of a service instance. SPNs are used by Kerberos authentication to associate a service instance with a service logon account. This allows a client application to request that the service authenticate an account even if the client does not have the account name.
 
+## Requirements
+
+* Target machine must be running Windows Server 2008 R2 or later.
+
+## Examples
+
+### Example 1
+
+This configuration will add a Service Principal Name to a user account.
+
+```powershell
+Configuration AddUserServicePrincipalName_Config
+{
+    Import-DscResource -Module xActiveDirectory
+
+    Node localhost
+    {
+        xADServicePrincipalName 'SQL01Svc'
+        {
+            ServicePrincipalName = 'MSSQLSvc/sql01.contoso.com:1433'
+            Account              = 'SQL01Svc'
+        }
+    }
+}
+```
+
+### Example 2
+
+This configuration will add a Service Principal Name to a computer account.
+
+```powershell
+Configuration AddComputerServicePrincipalName_Config
+{
+    Import-DscResource -Module xActiveDirectory
+
+    Node localhost
+    {
+        xADServicePrincipalName 'web.contoso.com'
+        {
+            ServicePrincipalName = 'HTTP/web.contoso.com'
+            Account              = 'IIS01$'
+        }
+    }
+}
+```
 
