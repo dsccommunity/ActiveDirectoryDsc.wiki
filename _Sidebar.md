@@ -1,4 +1,4 @@
-# ActiveDirectoryDsc Module
+# Resources
  
 - [ADComputer](ADComputer)
 - [ADDomain](ADDomain)
