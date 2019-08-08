@@ -1,4 +1,4 @@
-﻿# xADForestProperties
+﻿# ADForestProperties
 
 ## Parameters
 
@@ -6,16 +6,16 @@
 | --- | --- | --- | --- | --- |
 | **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform this task. ||
 | **ForestName** | Key | String | Specifies the target Active Directory forest for the change. ||
-| **ServicePrincipalNameSuffix** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be explicitly defined in the forest and replace existing SPNs. Cannot be used with ServicePrincipalNameSuffixToAdd or ServicePrincipalNameSuffixToRemove. ||
+| **ServicePrincipalNameSuffix** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be explicitly defined in the forest and replace existing Service Principal Names. Cannot be used with ServicePrincipalNameSuffixToAdd or ServicePrincipalNameSuffixToRemove. ||
 | **ServicePrincipalNameSuffixToAdd** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be added to the forest. Cannot be used with ServicePrincipalNameSuffix. ||
 | **ServicePrincipalNameSuffixToRemove** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be removed from the forest. Cannot be used with ServicePrincipalNameSuffix. ||
-| **UserPrincipalNameSuffix** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be explicitly defined in the forest and replace existing UPNs. Cannot be used with UserPrincipalNameSuffixToAdd or UserPrincipalNameSuffixToRemove. ||
+| **UserPrincipalNameSuffix** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be explicitly defined in the forest and replace existing User Principal Names. Cannot be used with UserPrincipalNameSuffixToAdd or UserPrincipalNameSuffixToRemove. ||
 | **UserPrincipalNameSuffixToAdd** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be added to the forest. Cannot be used with UserPrincipalNameSuffix. ||
 | **UserPrincipalNameSuffixToRemove** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be removed from the forest. Cannot be used with UserPrincipalNameSuffix. ||
 
 ## Description
 
-The xADForestProperties DSC resource will manage User Principal Name (UPN) suffixes and Service Principal Name (SPN) suffixes in a forest.
+The ADForestProperties DSC resource will manage User Principal Name (UPN) suffixes and Service Principal Name (SPN) suffixes in a forest.
 
 ## Requirements
 
@@ -30,32 +30,20 @@ in the forest by replacing any existing suffixes with the ones specified
 in the configuration.
 
 ```powershell
-Configuration ReplaceForestProperties_Config
+Configuration ADForestProperties_ReplaceForestProperties_Config
 {
-    Import-DscResource -ModuleName xActiveDirectory
+    Import-DscResource -ModuleName ActiveDirectoryDsc
 
-    node $AllNodes.NodeName
+    node 'localhost'
     {
-        xADForestProperties $Node.ForestName
+        ADForestProperties 'contoso.com'
         {
-            ForestName                 = $Node.ForestName
-            UserPrincipalNameSuffix    = $Node.UserPrincipalNameSuffix
-            ServicePrincipalNameSuffix = $Node.ServicePrincipalNameSuffix
-        }
-    }
-}
-
-$ConfigurationData = @{
-    AllNodes = @(
-        @{
-            NodeName                   = 'dc.contoso.com'
             ForestName                 = 'contoso.com'
             UserPrincipalNameSuffix    = 'fabrikam.com', 'industry.com'
             ServicePrincipalNameSuffix = 'corporate.com'
         }
-    )
+    }
 }
-
 ```
 
 ### Example 2
@@ -65,13 +53,13 @@ the forest by adding and removing the desired suffixes. This will not overwrite
 existing suffixes in the forest.
 
 ```powershell
-Configuration AddRemoveForestProperties_Config
+Configuration ADForestProperties_AddRemoveForestProperties_Config
 {
-    Import-DscResource -ModuleName xActiveDirectory
+    Import-DscResource -ModuleName ActiveDirectoryDsc
 
     node localhost
     {
-        xADForestProperties 'ContosoProperties'
+        ADForestProperties 'ContosoProperties'
         {
             ForestName                         = 'contoso.com'
             ServicePrincipalNameSuffixToAdd    = 'test.net'

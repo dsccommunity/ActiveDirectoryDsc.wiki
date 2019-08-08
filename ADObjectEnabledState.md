@@ -1,4 +1,4 @@
-﻿# xADObjectEnabledState
+﻿# ADObjectEnabledState
 
 ## Parameters
 
@@ -34,25 +34,25 @@ This configuration will create a computer account disabled, and
 enforcing the account to be enabled.
 
 ```powershell
-Configuration EnabledComputerAccount_Config
+Configuration ADObjectEnabledState_EnabledComputerAccount_Config
 {
-    Import-DscResource -ModuleName xActiveDirectory
+    Import-DscResource -ModuleName ActiveDirectoryDsc
 
     node localhost
     {
-        xADComputer 'CreateDisabled'
+        ADComputer 'CreateDisabled'
         {
             ComputerName      = 'CLU_CNO01'
             EnabledOnCreation = $false
         }
 
-        xADObjectEnabledState 'EnforceEnabledPropertyToEnabled'
+        ADObjectEnabledState 'EnforceEnabledPropertyToEnabled'
         {
             Identity    = 'CLU_CNO01'
             ObjectClass = 'Computer'
             Enabled     = $true
 
-            DependsOn   = '[xADComputer]CreateDisabled'
+            DependsOn   = '[ADComputer]CreateDisabled'
         }
     }
 }
@@ -65,22 +65,22 @@ a cluster using the disabled computer account, and enforcing the
 computer account to be enabled.
 
 ```powershell
-Configuration CreateClusterComputerAccount_Config
+Configuration ADObjectEnabledState_CreateClusterComputerAccount_Config
 {
     param
     (
         [Parameter(Mandatory = $true)]
         [ValidateNotNullOrEmpty()]
         [System.Management.Automation.PSCredential]
-        $DomainAdministratorCredential
+        $Credential
     )
 
-    Import-DscResource -ModuleName xActiveDirectory
+    Import-DscResource -ModuleName ActiveDirectoryDsc
     Import-DscResource -ModuleName xFailoverCluster
 
     node localhost
     {
-        xADComputer 'ClusterAccount'
+        ADComputer 'ClusterAccount'
         {
             ComputerName      = 'CLU_CNO01'
             EnabledOnCreation = $false
@@ -90,12 +90,12 @@ Configuration CreateClusterComputerAccount_Config
         {
             Name                          = 'CLU_CNO01'
             StaticIPAddress               = '192.168.100.20/24'
-            DomainAdministratorCredential = $DomainAdministratorCredential
+            DomainAdministratorCredential = $Credential
 
-            DependsOn                     = '[xADComputer]ClusterAccount'
+            DependsOn                     = '[ADComputer]ClusterAccount'
         }
 
-        xADObjectEnabledState 'EnforceEnabledPropertyToEnabled'
+        ADObjectEnabledState 'EnforceEnabledPropertyToEnabled'
         {
             Identity    = 'CLU_CNO01'
             ObjectClass = 'Computer'
@@ -113,17 +113,17 @@ This configuration will configure a cluster using a pre-staged computer
 account, and enforcing the pre-staged computer account to be enabled.
 
 ```powershell
-Configuration EnabledPrestagedClusterComputerAccount_Config
+Configuration ADObjectEnabledState_EnabledPrestagedClusterComputerAccount_Config
 {
     param
     (
         [Parameter(Mandatory = $true)]
         [ValidateNotNullOrEmpty()]
         [System.Management.Automation.PSCredential]
-        $DomainAdministratorCredential
+        $Credential
     )
 
-    Import-DscResource -ModuleName xActiveDirectory
+    Import-DscResource -ModuleName ActiveDirectoryDsc
     Import-DscResource -ModuleName xFailoverCluster
 
     node localhost
@@ -132,10 +132,10 @@ Configuration EnabledPrestagedClusterComputerAccount_Config
         {
             Name                          = 'CLU_CNO01'
             StaticIPAddress               = '192.168.100.20/24'
-            DomainAdministratorCredential = $DomainAdministratorCredential
+            DomainAdministratorCredential = $Credential
         }
 
-        xADObjectEnabledState 'EnforceEnabledPropertyToEnabled'
+        ADObjectEnabledState 'EnforceEnabledPropertyToEnabled'
         {
             Identity    = 'CLU_CNO01'
             ObjectClass = 'Computer'
