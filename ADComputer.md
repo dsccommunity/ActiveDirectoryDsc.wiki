@@ -16,12 +16,12 @@
 | **DomainController** | Write | String | Specifies the Active Directory Domain Services instance to connect to perform the task. ||
 | **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform the task. ||
 | **RequestFile** | Write | String | Specifies the full path to the Offline Domain Join Request file to create. ||
-| **Ensure** | Write | String | Specifies whether the computer account is present or absent. Default value is 'Present'. |Present,  Absent|
+| **Ensure** | Write | String | Specifies whether the computer account is present or absent. Default value is 'Present'. |Present, Absent|
 | **RestoreFromRecycleBin** | Write | Boolean | Try to restore the computer account from the recycle bin before creating a new one. ||
 | **EnabledOnCreation** | Write | Boolean | Specifies if the computer account is created enabled or disabled. By default the Enabled property of the computer account will be set to the default value of the cmdlet New-ADComputer. This property is ignored if the parameter RequestFile is specified in the same configuration. This parameter does not enforce the property Enabled. To enforce the property Enabled see the resource ADObjectEnabledState. ||
 | **DistinguishedName** | Read | String | Returns the X.500 path of the computer object. ||
 | **SID** | Read | String | Returns the security identifier of the computer object. ||
-| **SamAccountName** | Read | String | Returns the security identifier of the computer object. ||
+| **SamAccountName** | Read | String | Returns the SAM account name of the computer object. ||
 | **Enabled** | Read | Boolean | Returns $true if the computer object is enabled, otherwise it returns $false. ||
 
 ## Description
@@ -40,6 +40,10 @@ domain join, unsecure domain Join and RODC domain join scenarios.
 ## Requirements
 
 * Target machine must be running Windows Server 2008 R2 or later.
+* The parameter `RestoreFromRecycleBin` requires that the feature Recycle
+  Bin has been enabled prior to an object is deleted. If the feature
+  Recycle Bin is disabled then the property `msDS-LastKnownRDN` is not
+  added the deleted object.
 
 ## Examples
 
@@ -65,15 +69,15 @@ Configuration ADComputer_AddComputerAccount_Config
     {
         ADComputer 'CreateEnabled_SQL01'
         {
-            ComputerName = 'SQL01'
+            ComputerName         = 'SQL01'
 
             PsDscRunAsCredential = $Credential
         }
 
         ADComputer 'CreateEnabled_SQL02'
         {
-            ComputerName      = 'SQL02'
-            EnabledOnCreation = $true
+            ComputerName         = 'SQL02'
+            EnabledOnCreation    = $true
 
             PsDscRunAsCredential = $Credential
         }
@@ -103,8 +107,8 @@ Configuration ADComputer_AddComputerAccountDisabled_Config
     {
         ADComputer 'CreateDisabled'
         {
-            ComputerName      = 'CLU_CNO01'
-            EnabledOnCreation = $false
+            ComputerName         = 'CLU_CNO01'
+            EnabledOnCreation    = $false
 
             PsDscRunAsCredential = $Credential
         }
@@ -196,7 +200,7 @@ Configuration ADComputer_CreateClusterComputerAccount_Config
     )
 
     Import-DscResource -ModuleName ActiveDirectoryDsc
-    Import-DscResource -ModuleName xFailoverCluster
+    Import-DscResource -ModuleName xFailoverCluster -ModuleVersion '1.14.1'
 
     node localhost
     {

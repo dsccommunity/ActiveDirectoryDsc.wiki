@@ -4,10 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Write | String | Specifies if the Active Directory replication subnet should be present or absent. Default value is 'Present'. |Present,  Absent|
+| **Ensure** | Write | String | Specifies if the Active Directory replication subnet should be present or absent. Default value is 'Present'. |Present, Absent|
 | **Name** | Key | String | The name of the Active Directory replication subnet, e.g. 10.0.0.0/24. ||
 | **Site** | Required | String | The name of the assigned Active Directory replication site, e.g. Default-First-Site-Name. ||
 | **Location** | Write | String | The location for the Active Directory replication site. Default value is empty ('') location. ||
+| **Description** | Write | String | Specifies a description of the object. This parameter sets the value of the Description property for the object. ||
 
 ## Description
 
@@ -32,9 +33,10 @@ Configuration ADReplicationSubnet_CreateReplicationSubnet_Config
     {
         ADReplicationSubnet 'LondonSubnet'
         {
-            Name     = '10.0.0.0/24'
-            Site     = 'London'
-            Location = 'Datacenter 3'
+            Name        = '10.0.0.0/24'
+            Site        = 'London'
+            Location    = 'Datacenter 3'
+            Description = 'Datacenter Management Subnet'
         }
     }
 }

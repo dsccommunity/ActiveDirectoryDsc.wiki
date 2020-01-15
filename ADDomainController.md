@@ -17,13 +17,23 @@
 | **ReadOnlyReplica** | Write | Boolean | Indicates that the cmdlet installs the domain controller as an Read-Only Domain Controller (RODC) for an existing domain. ||
 | **AllowPasswordReplicationAccountName** | Write | String[] | Specifies an array of names of user accounts, group accounts, and computer accounts whose passwords can be replicated to this Read-Only Domain Controller (RODC). ||
 | **DenyPasswordReplicationAccountName** | Write | String[] | Specifies the names of user accounts, group accounts, and computer accounts whose passwords are not to be replicated to this Read-Only Domain Controller (RODC). ||
-| **FlexibleSingleMasterOperationRole** | Write | String[] | Specifies one or more Flexible Single Master Operation (FSMO) roles to move to this domain controller. The current owner must be online and responding for the move to be allowed. |DomainNamingMaster,  SchemaMaster,  InfrastructureMaster,  PDCEmulator,  RIDMaster|
+| **FlexibleSingleMasterOperationRole** | Write | String[] | Specifies one or more Flexible Single Master Operation (FSMO) roles to move to this domain controller. The current owner must be online and responding for the move to be allowed. |DomainNamingMaster, SchemaMaster, InfrastructureMaster, PDCEmulator, RIDMaster|
+| **InstallDns** | Write | Boolean | Specifies if the DNS Server service should be installed and configured on the Domain Controller. If this is not set the default value of the parameter `InstallDns` of the cmdlet Install-ADDSDomainController is used. This parameter is only used during the provisioning of a domain controller. The parameter cannot be used to install or uninstall the DNS server on an already provisioned domain controller. ||
 
 ## Description
 
 The ADDomainController DSC resource will install and configure domain
 controllers in Active Directory. Installation of Read-Only Domain Controllers
 (RODC) is also supported.
+
+Promotion of a Domain Controller using an existing DNS is available using
+the `InstallDns` parameter. The parameter specifies if the DNS Server service
+should be installed and configured on the domain controller. If this is
+not set the default value of the parameter `InstallDns` of the cmdlet
+[`Install-ADDSDomainController`](https://docs.microsoft.com/en-us/powershell/module/addsdeployment/install-addsdomaincontroller)
+is used. The parameter `InstallDns` is only used during the provisioning
+of a domain controller. The parameter cannot be used to install or uninstall
+the DNS server on an already provisioned domain controller.
 
 >**Note:** If the account used for the parameter `Credential`
 >cannot connect to another domain controller, for example using a credential
@@ -69,7 +79,7 @@ Configuration ADDomainController_AddDomainControllerToDomainMinimal_Config
         $SafeModePassword
     )
 
-    Import-DscResource -ModuleName PSDscResources
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
     Import-DscResource -ModuleName ActiveDirectoryDsc
 
     node localhost
@@ -129,7 +139,7 @@ Configuration ADDomainController_AddDomainControllerToDomainAllProperties_Config
         $SafeModePassword
     )
 
-    Import-DscResource -ModuleName PSDscResources
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
     Import-DscResource -ModuleName ActiveDirectoryDsc
 
     node localhost
@@ -194,7 +204,7 @@ Configuration ADDomainController_AddDomainControllerToDomainUsingIFM_Config
         $SafeModePassword
     )
 
-    Import-DscResource -ModuleName PSDscResources
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
     Import-DscResource -ModuleName ActiveDirectoryDsc
 
     node localhost
@@ -255,7 +265,7 @@ Configuration ADDomainController_AddReadOnlyDomainController_Config
         $SafeModePassword
     )
 
-    Import-DscResource -ModuleName PSDscResources
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
     Import-DscResource -ModuleName ActiveDirectoryDsc
 
     node localhost
@@ -321,7 +331,7 @@ Configuration ADDomainController_AddDomainControllerAndMoveRole_Config
         $SafeModePassword
     )
 
-    Import-DscResource -ModuleName PSDscResources
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
     Import-DscResource -ModuleName ActiveDirectoryDsc
 
     node localhost
@@ -356,6 +366,62 @@ Configuration ADDomainController_AddDomainControllerAndMoveRole_Config
             FlexibleSingleMasterOperationRole = @('RIDMaster')
 
             DependsOn                         = '[WaitForADDomain]WaitForestAvailability'
+        }
+    }
+}
+```
+
+### Example 6
+
+This configuration will add a domain controller to the domain contoso.com
+without installing the local DNS server service and using the one in the existing domain.
+
+```powershell
+Configuration ADDomainController_AddDomainControllerUsingInstallDns_Config
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
+    Import-DscResource -ModuleName ActiveDirectoryDsc
+
+    node localhost
+    {
+        WindowsFeature 'InstallADDomainServicesFeature'
+        {
+            Ensure = 'Present'
+            Name   = 'AD-Domain-Services'
+        }
+
+        WindowsFeature 'RSATADPowerShell'
+        {
+            Ensure    = 'Present'
+            Name      = 'RSAT-AD-PowerShell'
+
+            DependsOn = '[WindowsFeature]InstallADDomainServicesFeature'
+        }
+
+        WaitForADDomain 'WaitForestAvailability'
+        {
+            DomainName = 'contoso.com'
+            Credential = $Credential
+
+            DependsOn  = '[WindowsFeature]RSATADPowerShell'
+        }
+
+        ADDomainController 'DomainControllerUsingExistingDNSServer'
+        {
+            DomainName                    = 'contoso.com'
+            Credential                    = $Credential
+            SafeModeAdministratorPassword = $Credential
+            InstallDns                    = $false
+
+            DependsOn                     = '[WaitForADDomain]WaitForestAvailability'
         }
     }
 }

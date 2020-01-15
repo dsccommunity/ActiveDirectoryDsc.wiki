@@ -20,6 +20,7 @@
 | **ManagedBy** | Write | String | Active Directory managed by attribute specified as a DistinguishedName. ||
 | **Notes** | Write | String | Active Directory group notes field. ||
 | **RestoreFromRecycleBin** | Write | Boolean | Try to restore the group from the recycle bin before creating a new one. ||
+| **DistinguishedName** | Read | String | Returns the distinguished name of the Active Directory group. ||
 
 ## Description
 
@@ -28,6 +29,10 @@ The ADGroup DSC resource will manage groups within Active Directory.
 ## Requirements
 
 * Target machine must be running Windows Server 2008 R2 or later.
+* The parameter `RestoreFromRecycleBin` requires that the feature Recycle
+  Bin has been enabled prior to an object is deleted. If the feature
+  Recycle Bin is disabled then the property `msDS-LastKnownRDN` is not
+  added the deleted object.
 
 ## Examples
 

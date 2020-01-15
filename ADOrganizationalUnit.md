@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of Organization Unit (OU). ||
 | **Path** | Key | String | Specifies the X.500 path of the Organization Unit (OU) or container where the new object is created. ||
-| **Ensure** | Write | String | Specifies whether the Organization Unit (OU) is present or absent. Default value is 'Present'. |Present,  Absent|
+| **Ensure** | Write | String | Specifies whether the Organization Unit (OU) is present or absent. Default value is 'Present'. |Present, Absent|
 | **Credential** | Write | PSCredential | The credential to be used to perform the operation on Active Directory. ||
 | **ProtectedFromAccidentalDeletion** | Write | Boolean | Specifies if the Organization Unit (OU) container should be protected from deletion. Default value is $true. ||
 | **Description** | Write | String | The description of the Organization Unit (OU). Default value is empty ('') description. ||
@@ -19,6 +19,10 @@ The ADOrganizational Unit DSC resource will manage Organizational Units (OUs) wi
 ## Requirements
 
 * Target machine must be running Windows Server 2008 R2 or later.
+* The parameter `RestoreFromRecycleBin` requires that the feature Recycle
+  Bin has been enabled prior to an object is deleted. If the feature
+  Recycle Bin is disabled then the property `msDS-LastKnownRDN` is not
+  added the deleted object.
 
 ## Examples
 

@@ -7,7 +7,7 @@
 | **DomainName** | Key | String | Name of the domain where the user account is located (only used if password is managed). ||
 | **UserName** | Key | String | Specifies the Security Account Manager (SAM) account name of the user (ldapDisplayName 'sAMAccountName'). ||
 | **Password** | Write | PSCredential | Specifies a new password value for the account. ||
-| **Ensure** | Write | String | Specifies whether the user account should be present or absent. Default value is 'Present'. |Present,  Absent|
+| **Ensure** | Write | String | Specifies whether the user account should be present or absent. Default value is 'Present'. |Present, Absent|
 | **CommonName** | Write | String | Specifies the common name assigned to the user account (ldapDisplayName 'cn'). If not specified the default value will be the same value provided in parameter UserName. ||
 | **UserPrincipalName** | Write | String | Specifies the User Principal Name (UPN) assigned to the user account (ldapDisplayName 'userPrincipalName'). ||
 | **DisplayName** | Write | String | Specifies the display name of the object (ldapDisplayName 'displayName'). ||
@@ -74,6 +74,10 @@ The ADUser DSC resource will manage Users within Active Directory.
 ## Requirements
 
 * Target machine must be running Windows Server 2008 R2 or later.
+* The parameter `RestoreFromRecycleBin` requires that the feature Recycle
+  Bin has been enabled prior to an object is deleted. If the feature
+  Recycle Bin is disabled then the property `msDS-LastKnownRDN` is not
+  added the deleted object.
 
 ## Examples
 
