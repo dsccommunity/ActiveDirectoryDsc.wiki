@@ -1,6 +1,6 @@
 # Welcome to the ActiveDirectoryDsc wiki
 
-<sup>*ActiveDirectoryDsc release v5.0.0.0*</sup>
+<sup>*ActiveDirectoryDsc release v6.0.0.0*</sup>
 
 Here you will find all the information you need to make use of the ActiveDirectoryDsc
 DSC resources in the latest release (the code that is part of the master branch). This includes details of the resources that are available, current capabilities and known issues, and information to help plan a DSC based implementation of ActiveDirectoryDsc.
@@ -8,14 +8,13 @@ DSC resources in the latest release (the code that is part of the master branch)
 Please leave comments, feature requests, and bug reports in then
 [issues section](../issues) for this module.
 
-_This wiki is currently updated manually by a maintainer (using automatically generated documentation by the CI pipeline), so there can be some delay before this wiki is updated for the latest release._
+_This wiki is currently updated manually by a maintainer, so there can be some delay before this wiki is updated for the latest release._
 
 ## Getting started
 
 To get started either:
 
-- Install from the PowerShell Gallery using PowerShellGet (in PowerShell 5.0 and above)
-by running the following command:
+- Install from the PowerShell Gallery using PowerShellGet by running the following command:
 
 ```powershell
 Install-Module -Name ActiveDirectoryDsc -Repository PSGallery
@@ -30,4 +29,18 @@ DSC resources available:
 
 ```powershell
 Get-DscResource -Module ActiveDirectoryDsc
+```
+
+## Prerequisites
+
+The ActiveDirectoryDsc module requires PowerShell v5.x and the Active Directory PowerShell module to be installed. For Windows Server the Active Directory PowerShell module can be installed using the following command:
+
+```powershell
+ Install-WindowsFeature -Name 'RSAT-AD-PowerShell'
+ ```
+
+For Windows 10, the Active Directory PowerShell module can be installed using the following command:
+
+```script
+DISM /Online /add-capability /CapabilityName:Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0
 ```

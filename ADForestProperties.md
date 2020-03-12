@@ -9,13 +9,15 @@
 | **ServicePrincipalNameSuffix** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be explicitly defined in the forest and replace existing Service Principal Names. Cannot be used with ServicePrincipalNameSuffixToAdd or ServicePrincipalNameSuffixToRemove. ||
 | **ServicePrincipalNameSuffixToAdd** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be added to the forest. Cannot be used with ServicePrincipalNameSuffix. ||
 | **ServicePrincipalNameSuffixToRemove** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be removed from the forest. Cannot be used with ServicePrincipalNameSuffix. ||
+| **TombStoneLifetime** | Write | SInt32 | Specifies the AD Tombstone lifetime which determines how long deleted items exist in Active Directory before they are purged. ||
 | **UserPrincipalNameSuffix** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be explicitly defined in the forest and replace existing User Principal Names. Cannot be used with UserPrincipalNameSuffixToAdd or UserPrincipalNameSuffixToRemove. ||
 | **UserPrincipalNameSuffixToAdd** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be added to the forest. Cannot be used with UserPrincipalNameSuffix. ||
 | **UserPrincipalNameSuffixToRemove** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be removed from the forest. Cannot be used with UserPrincipalNameSuffix. ||
 
 ## Description
 
-The ADForestProperties DSC resource will manage User Principal Name (UPN) suffixes and Service Principal Name (SPN) suffixes in a forest.
+The ADForestProperties DSC resource will manage forest wide settings within an Active Directory forest.
+These include User Principal Name (UPN) suffixes, Service Principal Name (SPN) suffixes and the tombstone lifetime.
 
 ## Requirements
 
@@ -66,6 +68,27 @@ Configuration ADForestProperties_AddRemoveForestProperties_Config
             ServicePrincipalNameSuffixToRemove = 'test.com'
             UserPrincipalNameSuffixToAdd       = 'cloudapp.net', 'fabrikam.com'
             UserPrincipalNameSuffixToRemove    = 'pester.net'
+        }
+    }
+}
+```
+
+### Example 3
+
+This configuration will manage the Tombstone Lifetime setting of the
+Active Directory forest.
+
+```powershell
+Configuration ADForestProperties_TombstoneLifetime_Config
+{
+    Import-DscResource -ModuleName ActiveDirectoryDsc
+
+    node localhost
+    {
+        ADForestProperties 'ContosoProperties'
+        {
+            ForestName        = 'contoso.com'
+            TombstoneLifetime = 200
         }
     }
 }

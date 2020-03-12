@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **DomainName** | Key | String | The fully qualified domain name (FQDN) of a new domain. If setting up a child domain this must be set to a single-label DNS name. ||
-| **Credential** | Required | PSCredential | Specifies the user name and password that corresponds to the account used to install the domain controller. When adding a child domain these credentials need the correct permission in the parent domain. The credentials will also be used to query for the existence of the domain or child domain. This will not be created as a user in the new domain. The domain administrator password will be the same as the password of the local Administrator of this node. ||
+| **Credential** | Required | PSCredential | Specifies the user name and password that corresponds to the account used to install the domain controller. These are only used when adding a child domain and these credentials need the correct permission in the parent domain. This will not be created as a user in the new domain. The domain administrator password will be the same as the password of the local Administrator of this node. ||
 | **SafeModeAdministratorPassword** | Required | PSCredential | Password for the administrator account when the computer is started in Safe Mode. ||
 | **ParentDomainName** | Write | String | Fully qualified domain name (FQDN) of the parent domain. ||
 | **DomainNetBiosName** | Write | String | NetBIOS name for the new domain. ||
@@ -81,7 +81,9 @@ Configuration ADDomain_NewForest_Config
 ### Example 2
 
 This configuration will create a new child domain in an existing forest with
-a Domain Functional Level of Windows Server 2012R2.
+a Domain Functional Level of Windows Server 2016 (WinThreshold).
+The credential parameter must contain the domain qualified credentials of a
+user in the forest who has permissions to create a new child domain.
 
 ```powershell
 Configuration ADDomain_NewChildDomain_Config
@@ -121,7 +123,7 @@ Configuration ADDomain_NewChildDomain_Config
             DomainName                    = 'child'
             Credential                    = $Credential
             SafemodeAdministratorPassword = $SafeModePassword
-            DomainMode                    = 'Win2012R2'
+            DomainMode                    = 'WinThreshold'
             ParentDomainName              = 'contoso.com'
         }
     }

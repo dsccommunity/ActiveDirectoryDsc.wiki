@@ -7,7 +7,7 @@
 | **DomainIdentity** | Key | String | Specifies the Active Directory domain to modify. You can identify a domain by its distinguished name, GUID, security identifier, DNS domain name, or NetBIOS domain name. ||
 | **DomainMode** | Required | String | Specifies the functional level for the Active Directory domain. |Windows2008R2Domain, Windows2012Domain, Windows2012R2Domain, Windows2016Domain|
 
-# Description
+## Description
 
 This resource changes the domain functional level. For further details, see [Forest and Domain Functional Levels](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-functional-levels).
 

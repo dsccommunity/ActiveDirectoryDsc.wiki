@@ -7,12 +7,12 @@
 | **ForestIdentity** | Key | String | Specifies the Active Directory forest to modify. You can identify a forest by its fully qualified domain name (FQDN), GUID, DNS host name, or NetBIOS name. ||
 | **ForestMode** | Required | String | Specifies the the functional level for the Active Directory forest. |Windows2008R2Forest, Windows2012Forest, Windows2012R2Forest, Windows2016Forest|
 
-# Description
+## Description
 
 This resource changes the forest functional level. For further details, see [Forest and Domain Functional Levels](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-functional-levels).
 
 **WARNING: This action might be irreversible!** Make sure you understand
-the consequences by changing a functional level.
+the consequences of changing the forest functional level.
 
 Read more about raising function levels and potential roll back
 scenarios in the Active Directory documentation, for example: [Upgrade Domain Controllers to Windows Server 2016](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers).
