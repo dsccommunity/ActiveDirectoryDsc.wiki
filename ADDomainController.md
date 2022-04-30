@@ -1,24 +1,24 @@
-﻿# ADDomainController
+# ADDomainController
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DomainName** | Key | String | The fully qualified domain name (FQDN) of the domain the Domain Controller will be joining. ||
-| **Credential** | Required | PSCredential | The credentials (as a 'PSCredential' object) of a user that has Domain Administrator rights to add the Domain Controller to the domain. ||
-| **SafemodeAdministratorPassword** | Required | PSCredential | The 'PSCredential' object containing the password to use for Directory Services Restore Mode (DSRM). ||
-| **DatabasePath** | Write | String | The path where the database will be stored. ||
-| **LogPath** | Write | String | The path where the logs will be stored. ||
-| **SysvolPath** | Write | String | The path where the Sysvol will be stored. ||
-| **SiteName** | Write | String | The name of the site this Domain Controller will be added to. ||
-| **InstallationMediaPath** | Write | String | The path of the media you want to use install the Domain Controller. ||
-| **IsGlobalCatalog** | Write | Boolean | Specifies if the domain controller will be a Global Catalog (GC). ||
-| **Ensure** | Read | String | Returns the state of the Domain Controller. ||
-| **ReadOnlyReplica** | Write | Boolean | Indicates that the cmdlet installs the domain controller as an Read-Only Domain Controller (RODC) for an existing domain. ||
-| **AllowPasswordReplicationAccountName** | Write | String[] | Specifies an array of names of user accounts, group accounts, and computer accounts whose passwords can be replicated to this Read-Only Domain Controller (RODC). ||
-| **DenyPasswordReplicationAccountName** | Write | String[] | Specifies the names of user accounts, group accounts, and computer accounts whose passwords are not to be replicated to this Read-Only Domain Controller (RODC). ||
-| **FlexibleSingleMasterOperationRole** | Write | String[] | Specifies one or more Flexible Single Master Operation (FSMO) roles to move to this domain controller. The current owner must be online and responding for the move to be allowed. |DomainNamingMaster, SchemaMaster, InfrastructureMaster, PDCEmulator, RIDMaster|
-| **InstallDns** | Write | Boolean | Specifies if the DNS Server service should be installed and configured on the Domain Controller. If this is not set the default value of the parameter `InstallDns` of the cmdlet Install-ADDSDomainController is used. This parameter is only used during the provisioning of a domain controller. The parameter cannot be used to install or uninstall the DNS server on an already provisioned domain controller. ||
+| **DomainName** | Key | String | The fully qualified domain name (FQDN) of the domain the Domain Controller will be joining. | |
+| **Credential** | Required | PSCredential | The credentials (as a 'PSCredential' object) of a user that has Domain Administrator rights to add the Domain Controller to the domain. | |
+| **SafemodeAdministratorPassword** | Required | PSCredential | The 'PSCredential' object containing the password to use for Directory Services Restore Mode (DSRM). | |
+| **DatabasePath** | Write | String | The path where the database will be stored. | |
+| **LogPath** | Write | String | The path where the logs will be stored. | |
+| **SysvolPath** | Write | String | The path where the Sysvol will be stored. | |
+| **SiteName** | Write | String | The name of the site this Domain Controller will be added to. | |
+| **InstallationMediaPath** | Write | String | The path of the media you want to use install the Domain Controller. | |
+| **IsGlobalCatalog** | Write | Boolean | Specifies if the domain controller will be a Global Catalog (GC). | |
+| **Ensure** | Read | String | Returns the state of the Domain Controller. | |
+| **ReadOnlyReplica** | Write | Boolean | Indicates that the cmdlet installs the domain controller as an Read-Only Domain Controller (RODC) for an existing domain. | |
+| **AllowPasswordReplicationAccountName** | Write | StringArray[] | Specifies an array of names of user accounts, group accounts, and computer accounts whose passwords can be replicated to this Read-Only Domain Controller (RODC). | |
+| **DenyPasswordReplicationAccountName** | Write | StringArray[] | Specifies the names of user accounts, group accounts, and computer accounts whose passwords are not to be replicated to this Read-Only Domain Controller (RODC). | |
+| **FlexibleSingleMasterOperationRole** | Write | StringArray[] | Specifies one or more Flexible Single Master Operation (FSMO) roles to move to this domain controller. The current owner must be online and responding for the move to be allowed. | `DomainNamingMaster`, `SchemaMaster`, `InfrastructureMaster`, `PDCEmulator`, `RIDMaster` |
+| **InstallDns** | Write | Boolean | Specifies if the DNS Server service should be installed and configured on the Domain Controller. If this is not set the default value of the parameter `InstallDns` of the cmdlet Install-ADDSDomainController is used. This parameter is only used during the provisioning of a domain controller. The parameter cannot be used to install or uninstall the DNS server on an already provisioned domain controller. | |
 
 ## Description
 

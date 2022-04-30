@@ -1,12 +1,12 @@
-﻿# ADServicePrincipalName
+# ADServicePrincipalName
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Write | String | Specifies if the service principal name should be added or removed. Default value is 'Present'. |Present, Absent|
-| **ServicePrincipalName** | Key | String | The full SPN to add or remove, e.g. HOST/LON-DC1. ||
-| **Account** | Write | String | The user or computer account to add or remove the SPN to, e.g. User1 or LON-DC1$. Default value is ''. If Ensure is set to Present, a value must be specified. ||
+| **Ensure** | Write | String | Specifies if the service principal name should be added or removed. Default value is 'Present'. | `Present`, `Absent` |
+| **ServicePrincipalName** | Key | String | The full SPN to add or remove, e.g. HOST/LON-DC1. | |
+| **Account** | Write | String | The user or computer account to add or remove the SPN to, e.g. User1 or LON-DC1$. Default value is ''. If Ensure is set to Present, a value must be specified. | |
 
 ## Description
 

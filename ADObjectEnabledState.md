@@ -1,14 +1,14 @@
-﻿# ADObjectEnabledState
+# ADObjectEnabledState
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Identity** | Key | String | Specifies the identity of an object that has the object class specified in the parameter ObjectClass. When ObjectClass is set to 'Computer' then this property can be set to either distinguished name, GUID (objectGUID), security identifier (objectSid), or security Accounts Manager account name (sAMAccountName). ||
-| **ObjectClass** | Key | String | Specifies the object class. |Computer|
-| **Enabled** | Required | Boolean | Specifies the value of the Enabled property. ||
-| **DomainController** | Write | String | Specifies the Active Directory Domain Services instance to connect to perform the task. ||
-| **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform the task. ||
+| **Identity** | Key | String | Specifies the identity of an object that has the object class specified in the parameter ObjectClass. When ObjectClass is set to 'Computer' then this property can be set to either distinguished name, GUID (objectGUID), security identifier (objectSid), or security Accounts Manager account name (sAMAccountName). | |
+| **ObjectClass** | Key | String | Specifies the object class. | `Computer` |
+| **Enabled** | Required | Boolean | Specifies the value of the Enabled property. | |
+| **DomainController** | Write | String | Specifies the Active Directory Domain Services instance to connect to perform the task. | |
+| **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform the task. | |
 
 ## Description
 

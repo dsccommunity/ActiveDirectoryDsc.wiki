@@ -1,17 +1,17 @@
-﻿# ADOrganizationalUnit
+# ADOrganizationalUnit
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the Organizational Unit (OU). ||
-| **Path** | Key | String | Specifies the X.500 path of the Organizational Unit (OU) or container where the new object is created. ||
-| **Ensure** | Write | String | Specifies whether the Organizational Unit (OU) should be present or absent. Default value is 'Present'. |Present, Absent|
-| **Credential** | Write | PSCredential | The credential to be used to perform the operation on Active Directory. ||
-| **ProtectedFromAccidentalDeletion** | Write | Boolean | Specifies if the Organizational Unit (OU) container should be protected from deletion. Default value is $true. ||
-| **Description** | Write | String | Specifies the description of the Organizational Unit (OU). Default value is empty (''). ||
-| **RestoreFromRecycleBin** | Write | Boolean | Try to restore the Organizational Unit (OU) from the recycle bin before creating a new one. ||
-| **DistinguishedName** | Read | String | Returns the X.500 distinguished name of the Organizational Unit. ||
+| **Name** | Key | String | The name of the Organizational Unit (OU). | |
+| **Path** | Key | String | Specifies the X.500 path of the Organizational Unit (OU) or container where the new object is created. | |
+| **Ensure** | Write | String | Specifies whether the Organizational Unit (OU) should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
+| **Credential** | Write | PSCredential | The credential to be used to perform the operation on Active Directory. | |
+| **ProtectedFromAccidentalDeletion** | Write | Boolean | Specifies if the Organizational Unit (OU) container should be protected from deletion. Default value is $true. | |
+| **Description** | Write | String | Specifies the description of the Organizational Unit (OU). Default value is empty (''). | |
+| **RestoreFromRecycleBin** | Write | Boolean | Try to restore the Organizational Unit (OU) from the recycle bin before creating a new one. | |
+| **DistinguishedName** | Read | String | Returns the X.500 distinguished name of the Organizational Unit. | |
 
 ## Description
 

@@ -1,16 +1,16 @@
-﻿# WaitForADDomain
+# WaitForADDomain
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DomainName** | Key | String | Specifies the fully qualified domain name to wait for. ||
-| **SiteName** | Write | String | Specifies the site in the domain where to look for a domain controller. ||
-| **Credential** | Write | PSCredential | Specifies the credentials that are used when accessing the domain, unless the built-in PsDscRunAsCredential is used. ||
-| **WaitTimeout** | Write | UInt64 | Specifies the timeout in seconds that the resource will wait for the domain to be accessible. Default value is 300 seconds. ||
-| **RestartCount** | Write | UInt32 | Specifies the number of times the node will be reboot in an effort to connect to the domain. ||
-| **WaitForValidCredentials** | Write | Boolean | Specifies that the resource will not throw an error if authentication fails using the provided credentials and continue wait for the timeout. This can be used if the credentials are known to eventually exist but there are a potential timing issue before they are accessible. ||
-| **IsAvailable** | Read | Boolean | Returns a value indicating if a domain controller was found. ||
+| **DomainName** | Key | String | Specifies the fully qualified domain name to wait for. | |
+| **SiteName** | Write | String | Specifies the site in the domain where to look for a domain controller. | |
+| **Credential** | Write | PSCredential | Specifies the credentials that are used when accessing the domain, unless the built-in PsDscRunAsCredential is used. | |
+| **WaitTimeout** | Write | UInt64 | Specifies the timeout in seconds that the resource will wait for the domain to be accessible. Default value is 300 seconds. | |
+| **RestartCount** | Write | UInt32 | Specifies the number of times the node will be reboot in an effort to connect to the domain. | |
+| **WaitForValidCredentials** | Write | Boolean | Specifies that the resource will not throw an error if authentication fails using the provided credentials and continue wait for the timeout. This can be used if the credentials are known to eventually exist but there are a potential timing issue before they are accessible. | |
+| **IsAvailable** | Read | Boolean | Returns a value indicating if a domain controller was found. | |
 
 ## Description
 

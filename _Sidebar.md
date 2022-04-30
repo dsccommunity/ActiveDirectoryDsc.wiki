@@ -7,6 +7,7 @@
 - [ADDomainDefaultPasswordPolicy](ADDomainDefaultPasswordPolicy)
 - [ADDomainFunctionalLevel](ADDomainFunctionalLevel)
 - [ADDomainTrust](ADDomainTrust)
+- [ADFineGrainedPasswordPolicy](ADFineGrainedPasswordPolicy)
 - [ADForestFunctionalLevel](ADForestFunctionalLevel)
 - [ADForestProperties](ADForestProperties)
 - [ADGroup](ADGroup)
@@ -21,4 +22,5 @@
 - [ADReplicationSubnet](ADReplicationSubnet)
 - [ADServicePrincipalName](ADServicePrincipalName)
 - [ADUser](ADUser)
+- [Home](Home)
 - [WaitForADDomain](WaitForADDomain)

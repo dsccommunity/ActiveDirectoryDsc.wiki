@@ -1,19 +1,19 @@
-﻿# ADReplicationSiteLink
+# ADReplicationSiteLink
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Specifies the name of the site link. ||
-| **Cost** | Write | SInt32 | Specifies the cost to be placed on the site link. ||
-| **Description** | Write | String | This parameter sets the value of the Description property for the object. ||
-| **ReplicationFrequencyInMinutes** | Write | SInt32 | Species the frequency (in minutes) for which replication will occur where this site link is in use between sites. ||
-| **SitesIncluded** | Write | String[] | Specifies the list of sites included in the site link. ||
-| **SitesExcluded** | Write | String[] | Specifies the list of sites to exclude from the site link. ||
-| **Ensure** | Write | String | Specifies if the site link should be present or absent. Default value is 'Present'. |Present, Absent|
-| **OptionChangeNotification** | Write | Boolean | Enables or disables Change Notification Replication on a site link. Default value is $false. ||
-| **OptionTwoWaySync** | Write | Boolean | Enables or disables Two Way Sync on a site link. Default value is $false. ||
-| **OptionDisableCompression** | Write | Boolean | Enables or disables Compression on a site link. Default value is $false. ||
+| **Name** | Key | String | Specifies the name of the site link. | |
+| **Cost** | Write | SInt32 | Specifies the cost to be placed on the site link. | |
+| **Description** | Write | String | This parameter sets the value of the Description property for the object. | |
+| **ReplicationFrequencyInMinutes** | Write | SInt32 | Species the frequency (in minutes) for which replication will occur where this site link is in use between sites. | |
+| **SitesIncluded** | Write | StringArray[] | Specifies the list of sites included in the site link. | |
+| **SitesExcluded** | Write | StringArray[] | Specifies the list of sites to exclude from the site link. | |
+| **Ensure** | Write | String | Specifies if the site link should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
+| **OptionChangeNotification** | Write | Boolean | Enables or disables Change Notification Replication on a site link. Default value is $false. | |
+| **OptionTwoWaySync** | Write | Boolean | Enables or disables Two Way Sync on a site link. Default value is $false. | |
+| **OptionDisableCompression** | Write | Boolean | Enables or disables Compression on a site link. Default value is $false. | |
 
 ## Description
 

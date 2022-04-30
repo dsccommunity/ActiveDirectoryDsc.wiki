@@ -1,18 +1,18 @@
-﻿# ADForestProperties
+# ADForestProperties
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform this task. ||
-| **ForestName** | Key | String | Specifies the target Active Directory forest for the change. ||
-| **ServicePrincipalNameSuffix** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be explicitly defined in the forest and replace existing Service Principal Names. Cannot be used with ServicePrincipalNameSuffixToAdd or ServicePrincipalNameSuffixToRemove. ||
-| **ServicePrincipalNameSuffixToAdd** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be added to the forest. Cannot be used with ServicePrincipalNameSuffix. ||
-| **ServicePrincipalNameSuffixToRemove** | Write | String[] | Specifies the Service Principal Name (SPN) Suffix(es) to be removed from the forest. Cannot be used with ServicePrincipalNameSuffix. ||
-| **TombStoneLifetime** | Write | SInt32 | Specifies the AD Tombstone lifetime which determines how long deleted items exist in Active Directory before they are purged. ||
-| **UserPrincipalNameSuffix** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be explicitly defined in the forest and replace existing User Principal Names. Cannot be used with UserPrincipalNameSuffixToAdd or UserPrincipalNameSuffixToRemove. ||
-| **UserPrincipalNameSuffixToAdd** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be added to the forest. Cannot be used with UserPrincipalNameSuffix. ||
-| **UserPrincipalNameSuffixToRemove** | Write | String[] | Specifies the User Principal Name (UPN) Suffix(es) to be removed from the forest. Cannot be used with UserPrincipalNameSuffix. ||
+| **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform this task. | |
+| **ForestName** | Key | String | Specifies the target Active Directory forest for the change. | |
+| **ServicePrincipalNameSuffix** | Write | StringArray[] | Specifies the Service Principal Name (SPN) Suffix(es) to be explicitly defined in the forest and replace existing Service Principal Names. Cannot be used with ServicePrincipalNameSuffixToAdd or ServicePrincipalNameSuffixToRemove. | |
+| **ServicePrincipalNameSuffixToAdd** | Write | StringArray[] | Specifies the Service Principal Name (SPN) Suffix(es) to be added to the forest. Cannot be used with ServicePrincipalNameSuffix. | |
+| **ServicePrincipalNameSuffixToRemove** | Write | StringArray[] | Specifies the Service Principal Name (SPN) Suffix(es) to be removed from the forest. Cannot be used with ServicePrincipalNameSuffix. | |
+| **TombStoneLifetime** | Write | SInt32 | Specifies the AD Tombstone lifetime which determines how long deleted items exist in Active Directory before they are purged. | |
+| **UserPrincipalNameSuffix** | Write | StringArray[] | Specifies the User Principal Name (UPN) Suffix(es) to be explicitly defined in the forest and replace existing User Principal Names. Cannot be used with UserPrincipalNameSuffixToAdd or UserPrincipalNameSuffixToRemove. | |
+| **UserPrincipalNameSuffixToAdd** | Write | StringArray[] | Specifies the User Principal Name (UPN) Suffix(es) to be added to the forest. Cannot be used with UserPrincipalNameSuffix. | |
+| **UserPrincipalNameSuffixToRemove** | Write | StringArray[] | Specifies the User Principal Name (UPN) Suffix(es) to be removed from the forest. Cannot be used with UserPrincipalNameSuffix. | |
 
 ## Description
 
