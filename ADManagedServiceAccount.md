@@ -4,9 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ServiceAccountName** | Key | String | Specifies the Security Account Manager (SAM) account name of the managed service account (ldapDisplayName 'sAMAccountName'). To be compatible with older operating systems, create a SAM account name that is 20 characters or less. Once created, the user's SamAccountName and CN cannot be changed. | |
+| **ServiceAccountName** | Key | String | Specifies the Security Account Manager (SAM) account name of the managed service account (ldapDisplayName 'sAMAccountName'). To be compatible with older operating systems, create a SAM account name that is 15 characters or less. Once created, the user's SamAccountName cannot be changed. | |
 | **AccountType** | Required | String | The type of managed service account. Standalone will create a Standalone Managed Service Account (sMSA) and Group will create a Group Managed Service Account (gMSA). | `Group`, `Standalone` |
 | **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform this task. This is only required if not executing the task on a domain controller or using the parameter DomainController. | |
+| **CommonName** | Write | String | Specifies the common name assigned to the managed service account (ldapDisplayName 'cn'). If not specified the default value will be the same value provided in parameter ServiceAccountName. | |
 | **Description** | Write | String | Specifies the description of the account (ldapDisplayName 'description'). | |
 | **DisplayName** | Write | String | Specifies the display name of the account (ldapDisplayName 'displayName'). | |
 | **DomainController** | Write | String | Specifies the Active Directory Domain Controller instance to use to perform the task. This is only required if not executing the task on a domain controller. | |
