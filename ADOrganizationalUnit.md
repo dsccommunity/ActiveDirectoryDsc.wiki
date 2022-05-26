@@ -8,6 +8,7 @@
 | **Path** | Key | String | Specifies the X.500 path of the Organizational Unit (OU) or container where the new object is created. | |
 | **Ensure** | Write | String | Specifies whether the Organizational Unit (OU) should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
 | **Credential** | Write | PSCredential | The credential to be used to perform the operation on Active Directory. | |
+| **DomainController** | Write | String | Specifies the Active Directory Domain Services instance to use to perform the task. | |
 | **ProtectedFromAccidentalDeletion** | Write | Boolean | Specifies if the Organizational Unit (OU) container should be protected from deletion. Default value is $true. | |
 | **Description** | Write | String | Specifies the description of the Organizational Unit (OU). Default value is empty (''). | |
 | **RestoreFromRecycleBin** | Write | Boolean | Try to restore the Organizational Unit (OU) from the recycle bin before creating a new one. | |
