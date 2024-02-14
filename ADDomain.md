@@ -10,6 +10,7 @@
 | **ParentDomainName** | Write | String | Fully qualified domain name (FQDN) of the parent domain. | |
 | **DomainNetBiosName** | Write | String | NetBIOS name for the new domain. | |
 | **DnsDelegationCredential** | Write | PSCredential | Credential used for creating DNS delegation. | |
+| **DomainType** | Write | String | When installing a new domain, specifies whether it is a new domain tree in an existing forest ('TreeDomain'), or a child of an existing domain ('ChildDomain'). Only used when installing a new domain. Default value is 'ChildDomain'. | `ChildDomain`, `TreeDomain` |
 | **DatabasePath** | Write | String | Path to a directory that contains the domain database. | |
 | **LogPath** | Write | String | Path to a directory for the log file that will be written. | |
 | **SysvolPath** | Write | String | Path to a directory where the Sysvol file will be written. | |
@@ -123,6 +124,60 @@ Configuration ADDomain_NewChildDomain_Config
             DomainName                    = 'child'
             Credential                    = $Credential
             SafemodeAdministratorPassword = $SafeModePassword
+            DomainType                    = 'ChildDomain'
+            DomainMode                    = 'WinThreshold'
+            ParentDomainName              = 'contoso.com'
+        }
+    }
+}
+```
+
+### Example 3
+
+This configuration will create a new domain tree in an existing forest with
+a Domain Functional Level of Windows Server 2016 (WinThreshold).
+The credential parameter must contain the domain qualified credentials of a
+user in the forest who has permissions to create a new domain tree.
+
+```powershell
+Configuration ADDomain_NewDomainTree_Config
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential,
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [System.Management.Automation.PSCredential]
+        $SafeModePassword
+    )
+
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
+    Import-DscResource -ModuleName ActiveDirectoryDsc
+
+    node 'localhost'
+    {
+        WindowsFeature 'ADDS'
+        {
+            Name   = 'AD-Domain-Services'
+            Ensure = 'Present'
+        }
+
+        WindowsFeature 'RSAT'
+        {
+            Name   = 'RSAT-AD-PowerShell'
+            Ensure = 'Present'
+        }
+
+        ADDomain 'fabrikam.com'
+        {
+            DomainName                    = 'fabrikam.com'
+            Credential                    = $Credential
+            SafemodeAdministratorPassword = $SafeModePassword
+            DomainType                    = 'TreeDomain'
             DomainMode                    = 'WinThreshold'
             ParentDomainName              = 'contoso.com'
         }
