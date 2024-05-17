@@ -15,6 +15,7 @@
 | **IsGlobalCatalog** | Write | Boolean | Specifies if the domain controller will be a Global Catalog (GC). | |
 | **Ensure** | Read | String | Returns the state of the Domain Controller. | |
 | **ReadOnlyReplica** | Write | Boolean | Indicates that the cmdlet installs the domain controller as an Read-Only Domain Controller (RODC) for an existing domain. | |
+| **DelegatedAdministratorAccountName** | Write | String | Specifies the user or group that is the delegated administrator of this Read-Only Domain Controller (RODC). | |
 | **AllowPasswordReplicationAccountName** | Write | StringArray[] | Specifies an array of names of user accounts, group accounts, and computer accounts whose passwords can be replicated to this Read-Only Domain Controller (RODC). | |
 | **DenyPasswordReplicationAccountName** | Write | StringArray[] | Specifies the names of user accounts, group accounts, and computer accounts whose passwords are not to be replicated to this Read-Only Domain Controller (RODC). | |
 | **FlexibleSingleMasterOperationRole** | Write | StringArray[] | Specifies one or more Flexible Single Master Operation (FSMO) roles to move to this domain controller. The current owner must be online and responding for the move to be allowed. | `DomainNamingMaster`, `SchemaMaster`, `InfrastructureMaster`, `PDCEmulator`, `RIDMaster` |
@@ -299,6 +300,7 @@ Configuration ADDomainController_AddReadOnlyDomainController_Config
             SafeModeAdministratorPassword       = $SafeModePassword
             ReadOnlyReplica                     = $true
             SiteName                            = 'Default-First-Site-Name'
+            DelegatedAdministratorAccountName   = 'contoso\adm.pvdi'
             AllowPasswordReplicationAccountName = @('pvdi.test1', 'pvdi.test')
             DenyPasswordReplicationAccountName  = @('SVC_PVS', 'TA2SCVMM')
 
