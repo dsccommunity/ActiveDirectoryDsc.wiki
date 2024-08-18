@@ -17,6 +17,7 @@
 - [ADObjectPermissionEntry](ADObjectPermissionEntry)
 - [ADOptionalFeature](ADOptionalFeature)
 - [ADOrganizationalUnit](ADOrganizationalUnit)
+- [ADReadOnlyDomainControllerAccount](ADReadOnlyDomainControllerAccount)
 - [ADReplicationSite](ADReplicationSite)
 - [ADReplicationSiteLink](ADReplicationSiteLink)
 - [ADReplicationSubnet](ADReplicationSubnet)

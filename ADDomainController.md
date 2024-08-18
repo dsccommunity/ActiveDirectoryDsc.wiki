@@ -14,12 +14,13 @@
 | **InstallationMediaPath** | Write | String | The path of the media you want to use install the Domain Controller. | |
 | **IsGlobalCatalog** | Write | Boolean | Specifies if the domain controller will be a Global Catalog (GC). | |
 | **Ensure** | Read | String | Returns the state of the Domain Controller. | |
-| **ReadOnlyReplica** | Write | Boolean | Indicates that the cmdlet installs the domain controller as an Read-Only Domain Controller (RODC) for an existing domain. | |
+| **ReadOnlyReplica** | Write | Boolean | Indicates that the resource installs the domain controller as an Read-Only Domain Controller (RODC) for an existing domain. | |
 | **DelegatedAdministratorAccountName** | Write | String | Specifies the user or group that is the delegated administrator of this Read-Only Domain Controller (RODC). | |
 | **AllowPasswordReplicationAccountName** | Write | StringArray[] | Specifies an array of names of user accounts, group accounts, and computer accounts whose passwords can be replicated to this Read-Only Domain Controller (RODC). | |
 | **DenyPasswordReplicationAccountName** | Write | StringArray[] | Specifies the names of user accounts, group accounts, and computer accounts whose passwords are not to be replicated to this Read-Only Domain Controller (RODC). | |
 | **FlexibleSingleMasterOperationRole** | Write | StringArray[] | Specifies one or more Flexible Single Master Operation (FSMO) roles to move to this domain controller. The current owner must be online and responding for the move to be allowed. | `DomainNamingMaster`, `SchemaMaster`, `InfrastructureMaster`, `PDCEmulator`, `RIDMaster` |
 | **InstallDns** | Write | Boolean | Specifies if the DNS Server service should be installed and configured on the Domain Controller. If this is not set the default value of the parameter `InstallDns` of the cmdlet Install-ADDSDomainController is used. This parameter is only used during the provisioning of a domain controller. The parameter cannot be used to install or uninstall the DNS server on an already provisioned domain controller. | |
+| **UseExistingAccount** | Write | Boolean | Indicates that the resource attaches a server to an existing Read-Only Domain Controller (RODC) account. If specified, a member of the Domain Admins group or a delegated user can apply this resource. | |
 
 ## Description
 
@@ -36,13 +37,13 @@ is used. The parameter `InstallDns` is only used during the provisioning
 of a domain controller. The parameter cannot be used to install or uninstall
 the DNS server on an already provisioned domain controller.
 
->**Note:** If the account used for the parameter `Credential`
->cannot connect to another domain controller, for example using a credential
->without the domain name, then the cmdlet `Install-ADDSDomainController` will
->seemingly halt (without reporting an error) when trying to replicate
->information from another domain controller.
->Make sure to use a correct domain account with the correct permission as
->the account for the parameter `Credential`.
+> **Note:** If the account used for the parameter `Credential`
+> cannot connect to another domain controller, for example using a credential
+> without the domain name, then the cmdlet `Install-ADDSDomainController` will
+> seemingly halt (without reporting an error) when trying to replicate
+> information from another domain controller.
+> Make sure to use a correct domain account with the correct permission as
+> the account for the parameter `Credential`.
 
 The parameter `FlexibleSingleMasterOperationRole` is ignored until
 the node has been provisioned as a domain controller. Take extra care
@@ -50,8 +51,8 @@ to make sure the Flexible Single Master Operation (FSMO) roles are moved
 accordingly to avoid that two domain controller try to get to be the
 owner of the same role (potential "ping-pong"-behavior).
 
->The resource does not support seizing of Flexible Single Master Operation
->(FSMO) roles
+> The resource does not support seizing of Flexible Single Master Operation
+> (FSMO) roles
 
 ## Requirements
 
