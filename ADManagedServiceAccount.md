@@ -13,6 +13,7 @@
 | **DomainController** | Write | String | Specifies the Active Directory Domain Controller instance to use to perform the task. This is only required if not executing the task on a domain controller. | |
 | **Ensure** | Write | String | Specifies whether the user account is created or deleted. If not specified, this value defaults to Present. | `Present`, `Absent` |
 | **KerberosEncryptionType** | Write | StringArray[] | Specifies which Kerberos encryption types the account supports when creating service tickets. This value sets the encryption types supported flags of the Active Directory msDS-SupportedEncryptionTypes attribute. | `None`, `RC4`, `AES128`, `AES256` |
+| **TrustedForDelegation** | Write | Boolean | Specifies whether an account is trusted for Kerberos delegation. Default value is $false. | |
 | **ManagedPasswordPrincipals** | Write | StringArray[] | Specifies the membership policy for systems which can use a group managed service account. (ldapDisplayName 'msDS-GroupMSAMembership'). Only used when 'Group' is selected for 'AccountType'. | |
 | **MembershipAttribute** | Write | String | Active Directory attribute used to perform membership operations for Group Managed Service Accounts (gMSA). If not specified, this value defaults to SamAccountName. | `SamAccountName`, `DistinguishedName`, `ObjectGUID`, `ObjectSid` |
 | **Path** | Write | String | Specifies the X.500 path of the Organizational Unit (OU) or container where the new account is created. Specified as a Distinguished Name (DN). | |
