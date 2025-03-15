@@ -1,5 +1,3 @@
-# ADReadOnlyDomainControllerAccount
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -8,12 +6,12 @@
 | **DomainName** | Key | String | The fully qualified domain name (FQDN) of the domain the Read Only Domain Controller will be created in. | |
 | **Credential** | Required | PSCredential | The credentials (as a 'PSCredential' object) of a user that has Domain Administrator rights to add the Read Only Domain Controller Account to the domain. | |
 | **SiteName** | Required | String | The name of the site this Read Only Domain Controller Account will be added to. | |
-| **IsGlobalCatalog** | Write | Boolean | Specifies if the read only domain controller will be a Global Catalog (GC). | |
-| **Ensure** | Read | String | Returns the state of the Read Only Domain Controller Account. | |
-| **DelegatedAdministratorAccountName** | Write | String | Specifies the user or group that is the delegated administrator of this Read-Only Domain Controller (RODC) Account. | |
 | **AllowPasswordReplicationAccountName** | Write | StringArray[] | Specifies an array of names of user accounts, group accounts, and computer accounts whose passwords can be replicated to this Read-Only Domain Controller (RODC) Account. | |
+| **DelegatedAdministratorAccountName** | Write | String | Specifies the user or group that is the delegated administrator of this Read-Only Domain Controller (RODC) Account. | |
 | **DenyPasswordReplicationAccountName** | Write | StringArray[] | Specifies the names of user accounts, group accounts, and computer accounts whose passwords are not to be replicated to this Read-Only Domain Controller (RODC) Account. | |
 | **InstallDns** | Write | Boolean | Specifies if the DNS Server service should be installed and configured on the Read Only Domain Controller. If this is not set the default value of the parameter `InstallDns` of the cmdlet Add-ADDSReadOnlyDomainControllerAccount is used. This parameter is only used during the provisioning of a read only domain controller. The parameter cannot be used to install or uninstall the DNS server on an already provisioned read only domain controller. | |
+| **IsGlobalCatalog** | Write | Boolean | Specifies if the read only domain controller will be a Global Catalog (GC). | |
+| **Ensure** | Read | String | Returns the state of the Read Only Domain Controller Account. | |
 
 ## Description
 
@@ -27,5 +25,6 @@ DelegatedAdministratorAccountName rather than requiring Domain Admins permission
 ## Requirements
 
 * Target machine must be running Windows Server 2008 R2 or later.
+
 
 

@@ -1,28 +1,26 @@
-# ADComputer
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **ComputerName** | Key | String | Specifies the name of the Active Directory computer account to manage. You can identify a computer by its distinguished name, GUID, security identifier (SID) or Security Accounts Manager (SAM) account name. | |
-| **Location** | Write | String | Specifies the location of the computer, such as an office number. | |
+| **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform the task. | |
+| **Description** | Write | String | Specifies a description of the computer account. | |
+| **DisplayName** | Write | String | Specifies the display name of the computer account. | |
 | **DnsHostName** | Write | String | Specifies the fully qualified domain name (FQDN) of the computer account. | |
+| **DomainController** | Write | String | Specifies the Active Directory Domain Services instance to connect to perform the task. | |
+| **EnabledOnCreation** | Write | Boolean | Specifies if the computer account is created enabled or disabled. By default the Enabled property of the computer account will be set to the default value of the cmdlet New-ADComputer. This property is ignored if the parameter RequestFile is specified in the same configuration. This parameter does not enforce the property Enabled. To enforce the property Enabled see the resource ADObjectEnabledState. | |
+| **Ensure** | Write | String | Specifies whether the computer account is present or absent. Default value is 'Present'. | `Present`, `Absent` |
+| **Location** | Write | String | Specifies the location of the computer, such as an office number. | |
+| **Manager** | Write | String | Specifies the user or group Distinguished Name that manages the computer account. Valid values are the user's or group's DistinguishedName, ObjectGUID, SID or SamAccountName. | |
+| **Path** | Write | String | Specifies the X.500 path of the Organizational Unit (OU) or container where the computer is located. | |
+| **RequestFile** | Write | String | Specifies the full path to the Offline Domain Join Request file to create. | |
+| **RestoreFromRecycleBin** | Write | Boolean | Try to restore the computer account from the recycle bin before creating a new one. | |
 | **ServicePrincipalNames** | Write | StringArray[] | Specifies the service principal names for the computer account. | |
 | **UserPrincipalName** | Write | String | Specifies the User Principal Name (UPN) assigned to the computer account. | |
-| **DisplayName** | Write | String | Specifies the display name of the computer account. | |
-| **Path** | Write | String | Specifies the X.500 path of the Organizational Unit (OU) or container where the computer is located. | |
-| **Description** | Write | String | Specifies a description of the computer account. | |
-| **Manager** | Write | String | Specifies the user or group Distinguished Name that manages the computer account. Valid values are the user's or group's DistinguishedName, ObjectGUID, SID or SamAccountName. | |
-| **DomainController** | Write | String | Specifies the Active Directory Domain Services instance to connect to perform the task. | |
-| **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform the task. | |
-| **RequestFile** | Write | String | Specifies the full path to the Offline Domain Join Request file to create. | |
-| **Ensure** | Write | String | Specifies whether the computer account is present or absent. Default value is 'Present'. | `Present`, `Absent` |
-| **RestoreFromRecycleBin** | Write | Boolean | Try to restore the computer account from the recycle bin before creating a new one. | |
-| **EnabledOnCreation** | Write | Boolean | Specifies if the computer account is created enabled or disabled. By default the Enabled property of the computer account will be set to the default value of the cmdlet New-ADComputer. This property is ignored if the parameter RequestFile is specified in the same configuration. This parameter does not enforce the property Enabled. To enforce the property Enabled see the resource ADObjectEnabledState. | |
 | **DistinguishedName** | Read | String | Returns the X.500 path of the computer object. | |
-| **SID** | Read | String | Returns the security identifier of the computer object. | |
-| **SamAccountName** | Read | String | Returns the SAM account name of the computer object. | |
 | **Enabled** | Read | Boolean | Returns $true if the computer object is enabled, otherwise it returns $false. | |
+| **SamAccountName** | Read | String | Returns the SAM account name of the computer object. | |
+| **SID** | Read | String | Returns the security identifier of the computer object. | |
 
 ## Description
 
@@ -230,4 +228,5 @@ Configuration ADComputer_CreateClusterComputerAccount_Config
     }
 }
 ```
+
 

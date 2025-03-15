@@ -1,5 +1,3 @@
-# ADDomain
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,17 +5,17 @@
 | **DomainName** | Key | String | The fully qualified domain name (FQDN) of a new domain. If setting up a child domain this must be set to a single-label DNS name. | |
 | **Credential** | Required | PSCredential | Specifies the user name and password that corresponds to the account used to install the domain controller. These are only used when adding a child domain and these credentials need the correct permission in the parent domain. This will not be created as a user in the new domain. The domain administrator password will be the same as the password of the local Administrator of this node. | |
 | **SafeModeAdministratorPassword** | Required | PSCredential | Password for the administrator account when the computer is started in Safe Mode. | |
-| **ParentDomainName** | Write | String | Fully qualified domain name (FQDN) of the parent domain. | |
-| **DomainNetBiosName** | Write | String | NetBIOS name for the new domain. | |
-| **DnsDelegationCredential** | Write | PSCredential | Credential used for creating DNS delegation. | |
-| **DomainType** | Write | String | When installing a new domain, specifies whether it is a new domain tree in an existing forest ('TreeDomain'), or a child of an existing domain ('ChildDomain'). Only used when installing a new domain. Default value is 'ChildDomain'. | `ChildDomain`, `TreeDomain` |
 | **DatabasePath** | Write | String | Path to a directory that contains the domain database. | |
-| **LogPath** | Write | String | Path to a directory for the log file that will be written. | |
-| **SysvolPath** | Write | String | Path to a directory where the Sysvol file will be written. | |
-| **ForestMode** | Write | String | The Forest Functional Level for the entire forest. | `Win2008`, `Win2008R2`, `Win2012`, `Win2012R2`, `WinThreshold` |
+| **DnsDelegationCredential** | Write | PSCredential | Credential used for creating DNS delegation. | |
 | **DomainMode** | Write | String | The Domain Functional Level for the entire domain. | `Win2008`, `Win2008R2`, `Win2012`, `Win2012R2`, `WinThreshold` |
-| **DomainExist** | Read | Boolean | Returns $true if the domain is available, or $false if the domain could not be found. | |
+| **DomainNetBiosName** | Write | String | NetBIOS name for the new domain. | |
+| **DomainType** | Write | String | When installing a new domain, specifies whether it is a new domain tree in an existing forest ('TreeDomain'), or a child of an existing domain ('ChildDomain'). Only used when installing a new domain. Default value is 'ChildDomain'. | `ChildDomain`, `TreeDomain` |
+| **ForestMode** | Write | String | The Forest Functional Level for the entire forest. | `Win2008`, `Win2008R2`, `Win2012`, `Win2012R2`, `WinThreshold` |
+| **LogPath** | Write | String | Path to a directory for the log file that will be written. | |
+| **ParentDomainName** | Write | String | Fully qualified domain name (FQDN) of the parent domain. | |
+| **SysvolPath** | Write | String | Path to a directory where the Sysvol file will be written. | |
 | **DnsRoot** | Read | String | Returns the fully qualified domain name (FQDN) DNS root of the domain. | |
+| **DomainExist** | Read | Boolean | Returns $true if the domain is available, or $false if the domain could not be found. | |
 | **Forest** | Read | String | Returns the fully qualified domain name (FQDN) of the forest. | |
 
 ## Description
@@ -184,4 +182,5 @@ Configuration ADDomain_NewDomainTree_Config
     }
 }
 ```
+
 

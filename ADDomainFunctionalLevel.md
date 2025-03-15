@@ -1,5 +1,3 @@
-# ADDomainFunctionalLevel
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -45,4 +43,5 @@ Configuration ADDomainFunctionalLevel_SetLevel_Config
     }
 }
 ```
+
 

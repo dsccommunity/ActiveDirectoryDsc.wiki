@@ -1,5 +1,3 @@
-# ADDomainControllerProperties
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -37,4 +35,5 @@ Configuration ADDomainControllerProperties_SetContentFreshness_Config
     }
 }
 ```
+
 

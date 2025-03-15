@@ -1,11 +1,9 @@
-# ADForestProperties
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform this task. | |
 | **ForestName** | Key | String | Specifies the target Active Directory forest for the change. | |
+| **Credential** | Write | PSCredential | Specifies the user account credentials to use to perform this task. | |
 | **ServicePrincipalNameSuffix** | Write | StringArray[] | Specifies the Service Principal Name (SPN) Suffix(es) to be explicitly defined in the forest and replace existing Service Principal Names. Cannot be used with ServicePrincipalNameSuffixToAdd or ServicePrincipalNameSuffixToRemove. | |
 | **ServicePrincipalNameSuffixToAdd** | Write | StringArray[] | Specifies the Service Principal Name (SPN) Suffix(es) to be added to the forest. Cannot be used with ServicePrincipalNameSuffix. | |
 | **ServicePrincipalNameSuffixToRemove** | Write | StringArray[] | Specifies the Service Principal Name (SPN) Suffix(es) to be removed from the forest. Cannot be used with ServicePrincipalNameSuffix. | |
@@ -93,4 +91,5 @@ Configuration ADForestProperties_TombstoneLifetime_Config
     }
 }
 ```
+
 

@@ -1,17 +1,15 @@
-# ADObjectPermissionEntry
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Write | String | Indicates if the access will be added (Present) or will be removed (Absent). Default value is 'Present'. | `Present`, `Absent` |
-| **Path** | Key | String | Active Directory path of the target object to add or remove the permission entry, specified as a Distinguished Name. | |
-| **IdentityReference** | Key | String | Indicates the identity of the principal for the ACE. Use the notation DOMAIN\SamAccountName for the identity. | |
-| **ActiveDirectoryRights** | Write | StringArray[] | A combination of one or more of the ActiveDirectoryRights enumeration values that specifies the rights of the access rule. Default value is 'GenericAll'. | `AccessSystemSecurity`, `CreateChild`, `Delete`, `DeleteChild`, `DeleteTree`, `ExtendedRight`, `GenericAll`, `GenericExecute`, `GenericRead`, `GenericWrite`, `ListChildren`, `ListObject`, `ReadControl`, `ReadProperty`, `Self`, `Synchronize`, `WriteDacl`, `WriteOwner`, `WriteProperty` |
 | **AccessControlType** | Key | String | Indicates whether to Allow or Deny access to the target object. | `Allow`, `Deny` |
-| **ObjectType** | Key | String | The schema GUID of the object to which the access rule applies. If the permission entry shouldn't be restricted to a specific object type, use the zero guid (00000000-0000-0000-0000-000000000000). | |
 | **ActiveDirectorySecurityInheritance** | Key | String | One of the 'ActiveDirectorySecurityInheritance' enumeration values that specifies the inheritance type of the access rule. | `All`, `Children`, `Descendents`, `None`, `SelfAndChildren` |
+| **IdentityReference** | Key | String | Indicates the identity of the principal for the ACE. Use the notation DOMAIN\SamAccountName for the identity. | |
 | **InheritedObjectType** | Key | String | The schema GUID of the child object type that can inherit this access rule. If the permission entry shouldn't be restricted to a specific inherited object type, use the zero guid (00000000-0000-0000-0000-000000000000). | |
+| **ObjectType** | Key | String | The schema GUID of the object to which the access rule applies. If the permission entry shouldn't be restricted to a specific object type, use the zero guid (00000000-0000-0000-0000-000000000000). | |
+| **Path** | Key | String | Active Directory path of the target object to add or remove the permission entry, specified as a Distinguished Name. | |
+| **ActiveDirectoryRights** | Write | StringArray[] | A combination of one or more of the ActiveDirectoryRights enumeration values that specifies the rights of the access rule. Default value is 'GenericAll'. | `AccessSystemSecurity`, `CreateChild`, `Delete`, `DeleteChild`, `DeleteTree`, `ExtendedRight`, `GenericAll`, `GenericExecute`, `GenericRead`, `GenericWrite`, `ListChildren`, `ListObject`, `ReadControl`, `ReadProperty`, `Self`, `Synchronize`, `WriteDacl`, `WriteOwner`, `WriteProperty` |
+| **Ensure** | Write | String | Indicates if the access will be added (Present) or will be removed (Absent). Default value is 'Present'. | `Present`, `Absent` |
 
 ## Description
 
@@ -110,4 +108,5 @@ Configuration ADObjectPermissionEntry_ReadWriteComputerObjectProperties_Config
     }
 }
 ```
+
 

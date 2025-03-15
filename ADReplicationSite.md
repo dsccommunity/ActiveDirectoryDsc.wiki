@@ -1,13 +1,11 @@
-# ADReplicationSite
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Write | String | Specifies if the Active Directory replication site should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
 | **Name** | Key | String | Specifies the name of the Active Directory replication site. | |
-| **RenameDefaultFirstSiteName** | Write | Boolean | Specifies if the Default-First-Site-Name should be renamed if it exists. Default value is $false. | |
 | **Description** | Write | String | Specifies a description of the object. This parameter sets the value of the Description property for the object. The LDAP Display Name (ldapDisplayName) for this property is 'description'. | |
+| **Ensure** | Write | String | Specifies if the Active Directory replication site should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
+| **RenameDefaultFirstSiteName** | Write | Boolean | Specifies if the Default-First-Site-Name should be renamed if it exists. Default value is $false. | |
 
 ## Description
 
@@ -83,4 +81,5 @@ Configuration ADReplicationSite_RemoveADReplicationSite_Config
     }
 }
 ```
+
 

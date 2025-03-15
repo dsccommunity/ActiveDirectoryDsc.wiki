@@ -1,11 +1,9 @@
-# ADOptionalFeature
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ForestFQDN** | Key | String | Specifies the target Active Directory forest for the change. | |
 | **FeatureName** | Key | String | Specifies the feature to be activated | |
+| **ForestFQDN** | Key | String | Specifies the target Active Directory forest for the change. | |
 | **EnterpriseAdministratorCredential** | Required | PSCredential | Specifies the user account credentials to use to perform this task. | |
 | **Enabled** | Read | Boolean | Shows the current state of the feature i.e. enabled or not | |
 
@@ -54,4 +52,5 @@ Configuration ADOptionalFeature_EnableADRecycleBin_Config
     }
 }
 ```
+
 

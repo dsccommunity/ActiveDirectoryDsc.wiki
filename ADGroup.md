@@ -1,24 +1,22 @@
-# ADGroup
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **GroupName** | Key | String | Name of the Active Directory group. | |
-| **GroupScope** | Write | String | Active Directory group scope. Default value is 'Global'. | `DomainLocal`, `Global`, `Universal` |
 | **Category** | Write | String | Active Directory group category. Default value is 'Security'. | `Security`, `Distribution` |
-| **Path** | Write | String | Location of the group within Active Directory expressed as a Distinguished Name. | |
-| **Ensure** | Write | String | Specifies if this Active Directory group should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
+| **Credential** | Write | PSCredential | The credential to be used to perform the operation on Active Directory. | |
 | **Description** | Write | String | Description of the Active Directory group. | |
 | **DisplayName** | Write | String | Display name of the Active Directory group. | |
-| **Credential** | Write | PSCredential | The credential to be used to perform the operation on Active Directory. | |
 | **DomainController** | Write | String | Active Directory domain controller to enact the change upon. | |
-| **Members** | Write | StringArray[] | Active Directory group membership should match membership exactly. | |
-| **MembersToInclude** | Write | StringArray[] | Active Directory group should include these members. | |
-| **MembersToExclude** | Write | StringArray[] | Active Directory group should NOT include these members. | |
-| **MembershipAttribute** | Write | String | Active Directory attribute used to perform membership operations. Default value is 'SamAccountName'. | `SamAccountName`, `DistinguishedName`, `ObjectGUID`, `SID` |
+| **Ensure** | Write | String | Specifies if this Active Directory group should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
+| **GroupScope** | Write | String | Active Directory group scope. Default value is 'Global'. | `DomainLocal`, `Global`, `Universal` |
 | **ManagedBy** | Write | String | Active Directory managed by attribute specified as a DistinguishedName. | |
+| **Members** | Write | StringArray[] | Active Directory group membership should match membership exactly. | |
+| **MembershipAttribute** | Write | String | Active Directory attribute used to perform membership operations. Default value is 'SamAccountName'. | `SamAccountName`, `DistinguishedName`, `ObjectGUID`, `SID` |
+| **MembersToExclude** | Write | StringArray[] | Active Directory group should NOT include these members. | |
+| **MembersToInclude** | Write | StringArray[] | Active Directory group should include these members. | |
 | **Notes** | Write | String | Active Directory group notes field. | |
+| **Path** | Write | String | Location of the group within Active Directory expressed as a Distinguished Name. | |
 | **RestoreFromRecycleBin** | Write | Boolean | Try to restore the group from the recycle bin before creating a new one. | |
 | **DistinguishedName** | Read | String | Returns the distinguished name of the Active Directory group. | |
 
@@ -153,4 +151,5 @@ Configuration ADGroup_NewGroupOneWayTrust_Config
     }
 }
 ```
+
 

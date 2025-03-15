@@ -1,16 +1,14 @@
-# ADDomainTrust
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Write | String | Specifies whether the computer account is present or absent. Default value is 'Present'. | `Present`, `Absent` |
-| **TargetCredential** | Required | PSCredential | Specifies the credentials to authenticate to the target domain. | |
-| **TargetDomainName** | Key | String | Specifies the name of the Active Directory domain that is being trusted. | |
-| **TrustType** | Required | String | Specifies the type of trust. The value 'External' means the context Domain, while the value 'Forest' means the context 'Forest'. | `External`, `Forest` |
-| **TrustDirection** | Required | String | Specifies the direction of the trust. | `Bidirectional`, `Inbound`, `Outbound` |
 | **SourceDomainName** | Key | String | Specifies the name of the Active Directory domain that is requesting the trust. | |
+| **TargetDomainName** | Key | String | Specifies the name of the Active Directory domain that is being trusted. | |
+| **TargetCredential** | Required | PSCredential | Specifies the credentials to authenticate to the target domain. | |
+| **TrustDirection** | Required | String | Specifies the direction of the trust. | `Bidirectional`, `Inbound`, `Outbound` |
+| **TrustType** | Required | String | Specifies the type of trust. The value 'External' means the context Domain, while the value 'Forest' means the context 'Forest'. | `External`, `Forest` |
 | **AllowTrustRecreation** | Write | Boolean | Specifies if the is allowed to be recreated if required. Default value is $false. | |
+| **Ensure** | Write | String | Specifies whether the computer account is present or absent. Default value is 'Present'. | `Present`, `Absent` |
 
 ## Description
 
@@ -103,4 +101,5 @@ Configuration ADDomainTrust_ExternalInboundTrustWithOptInToRecreate_Config
     }
 }
 ```
+
 
