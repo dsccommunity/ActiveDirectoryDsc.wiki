@@ -5,6 +5,7 @@
 | **DomainName** | Key | String | Name of the domain where the user account is located (only used if password is managed). | |
 | **UserName** | Key | String | Specifies the Security Account Manager (SAM) account name of the user (ldapDisplayName 'sAMAccountName'). | |
 | **AccountNotDelegated** | Write | Boolean | Indicates whether the security context of the user is delegated to a service.  When this parameter is set to true, the security context of the account is not delegated to a service even when the service account is set as trusted for Kerberos delegation. This parameter sets the AccountNotDelegated property for an Active Directory account. This parameter also sets the ADS_UF_NOT_DELEGATED flag of the Active Directory User Account Control (UAC) attribute. | |
+| **AdminDescription** | Write | String | Specifies the description displayed on admin screens. Can be set to User_ to filter out an user from Entra ID Connect synchronization. | |
 | **AllowReversiblePasswordEncryption** | Write | Boolean | Indicates whether reversible password encryption is allowed for the account. This parameter sets the AllowReversiblePasswordEncryption property of the account. This parameter also sets the ADS_UF_ENCRYPTED_TEXT_PASSWORD_ALLOWED flag of the Active Directory User Account Control (UAC) attribute. | |
 | **CannotChangePassword** | Write | Boolean | Specifies whether the account password can be changed. | |
 | **ChangePasswordAtLogon** | Write | Boolean | Specifies whether the account password must be changed during the next logon attempt. This will only be enabled when the user is initially created. This parameter cannot be set to $true if the parameter PasswordNeverExpires is also set to $true. | |
@@ -49,12 +50,15 @@
 | **PasswordNeverResets** | Write | Boolean | Specifies whether existing user's password should be reset. Default value is $false. | |
 | **PasswordNotRequired** | Write | Boolean | Specifies whether the account requires a password. A password is not required for a new account. This parameter sets the PasswordNotRequired property of an account object. | |
 | **Path** | Write | String | Specifies the X.500 path of the Organizational Unit (OU) or container where the new object is created. | |
+| **PhoneticDisplayName** | Write | String | The phonetic display name of an object. In the absence of a phonetic display name, the existing display name is used. (ldapDisplayName 'msDS-PhoneticDisplayName'). | |
 | **POBox** | Write | String | Specifies the user's post office box number (ldapDisplayName 'postOfficeBox'). | |
 | **PostalCode** | Write | String | Specifies the user's postal code or zip code (ldapDisplayName 'postalCode'). | |
+| **PreferredLanguage** | Write | String | The preferred written or spoken language for a person. For Microsoft 365, should follow ISO 639-1 Code, for example, en-US. | |
 | **ProfilePath** | Write | String | Specifies a path to the user's profile (ldapDisplayName 'profilePath'). | |
 | **ProxyAddresses** | Write | StringArray[] | Specifies the proxy addresses for the user account. | |
 | **RestoreFromRecycleBin** | Write | Boolean | Try to restore the user object from the recycle bin before creating a new one. | |
 | **ServicePrincipalNames** | Write | StringArray[] | Specifies the service principal names for the user account. | |
+| **SimpleDisplayName** | Write | String | Specifies the printable display name for an object. Can be set to a different display name to be used externally. (ldapDisplayName 'displayNamePrintable'). | |
 | **SmartcardLogonRequired** | Write | Boolean | Specifies whether a smart card is required to logon. This parameter sets the SmartCardLoginRequired property for a user object. This parameter also sets the ADS_UF_SMARTCARD_REQUIRED flag of the Active Directory User Account Control attribute. | |
 | **State** | Write | String | Specifies the user's or Organizational Unit's state or province (ldapDisplayName 'st'). | |
 | **StreetAddress** | Write | String | Specifies the user's street address (ldapDisplayName 'streetAddress'). | |

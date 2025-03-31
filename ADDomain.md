@@ -7,10 +7,10 @@
 | **SafeModeAdministratorPassword** | Required | PSCredential | Password for the administrator account when the computer is started in Safe Mode. | |
 | **DatabasePath** | Write | String | Path to a directory that contains the domain database. | |
 | **DnsDelegationCredential** | Write | PSCredential | Credential used for creating DNS delegation. | |
-| **DomainMode** | Write | String | The Domain Functional Level for the entire domain. | `Win2008`, `Win2008R2`, `Win2012`, `Win2012R2`, `WinThreshold` |
+| **DomainMode** | Write | String | The Domain Functional Level for the entire domain. | `Win2008`, `Win2008R2`, `Win2012`, `Win2012R2`, `WinThreshold`, `Win2025` |
 | **DomainNetBiosName** | Write | String | NetBIOS name for the new domain. | |
 | **DomainType** | Write | String | When installing a new domain, specifies whether it is a new domain tree in an existing forest ('TreeDomain'), or a child of an existing domain ('ChildDomain'). Only used when installing a new domain. Default value is 'ChildDomain'. | `ChildDomain`, `TreeDomain` |
-| **ForestMode** | Write | String | The Forest Functional Level for the entire forest. | `Win2008`, `Win2008R2`, `Win2012`, `Win2012R2`, `WinThreshold` |
+| **ForestMode** | Write | String | The Forest Functional Level for the entire forest. | `Win2008`, `Win2008R2`, `Win2012`, `Win2012R2`, `WinThreshold`, `Win2025` |
 | **LogPath** | Write | String | Path to a directory for the log file that will be written. | |
 | **ParentDomainName** | Write | String | Fully qualified domain name (FQDN) of the parent domain. | |
 | **SysvolPath** | Write | String | Path to a directory where the Sysvol file will be written. | |
