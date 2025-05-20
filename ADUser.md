@@ -38,7 +38,7 @@
 | **LogonWorkstations** | Write | String | Specifies the computers that the user can access. To specify more than one computer, create a single comma-separated list. You can identify a computer by using the Security Account Manager (SAM) account name (sAMAccountName) or the DNS host name of the computer. The SAM account name is the same as the NetBIOS name of the computer. The LDAP display name (ldapDisplayName) for this property is userWorkStations. | |
 | **Manager** | Write | String | Specifies the user's manager specified as a Distinguished Name (ldapDisplayName 'manager'). | |
 | **MobilePhone** | Write | String | Specifies the user's mobile phone number (ldapDisplayName 'mobile'). | |
-| **Notes** | Write | String | Specifies the notes attached to the user's accoutn (ldapDisplayName 'info'). | |
+| **Notes** | Write | String | Specifies the notes attached to the user's account (ldapDisplayName 'info'). | |
 | **Office** | Write | String | Specifies the location of the user's office or place of business (ldapDisplayName 'physicalDeliveryOfficeName'). | |
 | **OfficePhone** | Write | String | Specifies the user's office telephone number (ldapDisplayName 'telephoneNumber'). | |
 | **Organization** | Write | String | Specifies the user's organization. This parameter sets the Organization property of a user object. The LDAP display name (ldapDisplayName) of this property is 'o'. | |

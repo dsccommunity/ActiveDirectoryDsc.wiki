@@ -2,8 +2,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **GroupName** | Key | String | Name of the Active Directory group. | |
+| **GroupName** | Key | String | Specifies the Security Account Manager (SAM) account name of the group (ldapDisplayName 'sAMAccountName'). | |
+| **AdminDescription** | Write | String | Specifies the description displayed on admin screens. Can be set to Group_ to filter out a group from Entra ID Connect synchronization. | |
 | **Category** | Write | String | Active Directory group category. Default value is 'Security'. | `Security`, `Distribution` |
+| **CommonName** | Write | String | Specifies the common name assigned to the group (ldapDisplayName 'cn'). If not specified the default value will be the same value provided in parameter GroupName. | |
 | **Credential** | Write | PSCredential | The credential to be used to perform the operation on Active Directory. | |
 | **Description** | Write | String | Description of the Active Directory group. | |
 | **DisplayName** | Write | String | Display name of the Active Directory group. | |
