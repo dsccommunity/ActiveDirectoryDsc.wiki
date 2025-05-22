@@ -1,6 +1,6 @@
 # Welcome to the ActiveDirectoryDsc wiki
 
-<sup>*ActiveDirectoryDsc v6.7.0-preview0003*</sup>
+<sup>*ActiveDirectoryDsc v6.7.0-preview0004*</sup>
 
 Here you will find all the information you need to make use of the ActiveDirectoryDsc
 DSC resources in the latest release. This includes details of the resources
