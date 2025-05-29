@@ -1,5 +1,11 @@
-# ActiveDirectoryDsc Module
- 
+﻿[Home](Home)
+
+### Commands
+
+- [Find-DomainController](Find‑DomainController)
+
+### Resources
+
 - [ADComputer](ADComputer)
 - [ADDomain](ADDomain)
 - [ADDomainController](ADDomainController)
@@ -23,5 +29,4 @@
 - [ADReplicationSubnet](ADReplicationSubnet)
 - [ADServicePrincipalName](ADServicePrincipalName)
 - [ADUser](ADUser)
-- [Home](Home)
 - [WaitForADDomain](WaitForADDomain)
