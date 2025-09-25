@@ -3,7 +3,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **ForestIdentity** | Key | String | Specifies the Active Directory forest to modify. You can identify a forest by its fully qualified domain name (FQDN), GUID, DNS host name, or NetBIOS name. | |
-| **ForestMode** | Required | String | Specifies the the functional level for the Active Directory forest. | `Windows2008R2Forest`, `Windows2012Forest`, `Windows2012R2Forest`, `Windows2016Forest`, `Windows2025Forest` |
+| **ForestMode** | Required | String | Specifies the functional level for the Active Directory forest. | `Windows2008R2Forest`, `Windows2012Forest`, `Windows2012R2Forest`, `Windows2016Forest`, `Windows2025Forest` |
 
 ## Description
 
