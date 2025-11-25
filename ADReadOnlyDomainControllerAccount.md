@@ -11,6 +11,7 @@
 | **DenyPasswordReplicationAccountName** | Write | StringArray[] | Specifies the names of user accounts, group accounts, and computer accounts whose passwords are not to be replicated to this Read-Only Domain Controller (RODC) Account. | |
 | **InstallDns** | Write | Boolean | Specifies if the DNS Server service should be installed and configured on the Read Only Domain Controller. If this is not set the default value of the parameter `InstallDns` of the cmdlet Add-ADDSReadOnlyDomainControllerAccount is used. This parameter is only used during the provisioning of a read only domain controller. The parameter cannot be used to install or uninstall the DNS server on an already provisioned read only domain controller. | |
 | **IsGlobalCatalog** | Write | Boolean | Specifies if the read only domain controller will be a Global Catalog (GC). | |
+| **Enabled** | Read | Boolean | Specifies if the Read Only Domain Controller Account is Enabled, or Disabled (Unoccupied). | |
 | **Ensure** | Read | String | Returns the state of the Read Only Domain Controller Account. | |
 
 ## Description
