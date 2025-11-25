@@ -13,6 +13,7 @@
 | **ForestMode** | Write | String | The Forest Functional Level for the entire forest. | `Win2008`, `Win2008R2`, `Win2012`, `Win2012R2`, `WinThreshold`, `Win2025` |
 | **LogPath** | Write | String | Path to a directory for the log file that will be written. | |
 | **ParentDomainName** | Write | String | Fully qualified domain name (FQDN) of the parent domain. | |
+| **SuppressReboot** | Write | Boolean | Suppresses reboot. | |
 | **SysvolPath** | Write | String | Path to a directory where the Sysvol file will be written. | |
 | **DnsRoot** | Read | String | Returns the fully qualified domain name (FQDN) DNS root of the domain. | |
 | **DomainExist** | Read | Boolean | Returns $true if the domain is available, or $false if the domain could not be found. | |
