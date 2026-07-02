@@ -33,7 +33,7 @@ policy to set the minimum password length and complexity.
 ```powershell
 Configuration ADDomainDefaultPasswordPolicy_ConfigureDefaultPasswordPolicy_Config
 {
-    Param
+    param
     (
         [Parameter(Mandatory = $true)]
         [System.String]
